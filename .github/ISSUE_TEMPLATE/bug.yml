@@ -1,0 +1,34 @@
+name: Reportar um problema
+description: Algo não funciona como esperado na mesa
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! **Não anexe arquivos `.highlords` com dados privados** em issues públicas.
+  - type: dropdown
+    id: papel
+    attributes:
+      label: Você estava como
+      options: [Mestre, Jogador, Na página inicial]
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e sistema
+      placeholder: Chrome 130 no Windows 11 / Safari no iPhone
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: "1. Abri a mesa...\n2. Cliquei em...\n3. Esperava... mas aconteceu..."
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Informações adicionais
+      description: Conexão (mesma rede ou redes diferentes?), mensagens de erro, capturas de tela.

@@ -1,4 +1,4 @@
-name: P2P browser tests
+name: CI
 on:
   push:
     branches: [main]
@@ -6,35 +6,28 @@ on:
 permissions:
   contents: read
   statuses: write
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  browser-smoke:
+  verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Instalar Playwright
-        run: npm install --no-save --package-lock=false @playwright/test
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Validar sintaxe da aplicação e dos testes
+        run: npm run check
+      - name: Testes unitários
+        run: npm test
       - name: Instalar Chromium
         run: npx playwright install --with-deps chromium
-      - name: Validar sintaxe da aplicação e dos testes
-        run: |
-          node --check browser-tests/p2p.spec.cjs
-          node --check p2p/assets/sheets.js
-          node --check p2p/assets/workspace.js
-          node --check p2p/assets/release11.js
-          node --check p2p/assets/terminal.js
-          node --check p2p/assets/session-model.js
-          node --check p2p/assets/session-actions.js
-          node --check p2p/assets/session.js
-          node --check p2p/assets/sync.js
-          node --check browser-tests/p2p-multiplayer.spec.cjs
-          node -e "const fs=require('fs'); const s=fs.readFileSync('p2p/index.html','utf8'); const a=s.lastIndexOf('<script>')+8; const b=s.lastIndexOf('</script>'); if(a<8||b<a)throw Error('Inline script não encontrado'); new Function(s.slice(a,b));"
-      - name: Testar endpoint TURN sem credenciais
-        run: node --test tests/turn-config.test.js
-      - name: Testar navegador
+      - name: Testes de navegador
         id: browser
         run: npx playwright test --project=chromium --reporter=line --workers=1 --trace=retain-on-failure
         env:
@@ -48,7 +41,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          if [ "$JOB_RESULT" = "success" ]; then RESULT=success; DESC="Chromium smoke tests passed"; else RESULT=failure; DESC="Chromium smoke tests failed"; fi
+          if [ "$JOB_RESULT" = "success" ]; then RESULT=success; DESC="Chromium tests passed"; else RESULT=failure; DESC="Chromium tests failed"; fi
           jq -n --arg state "$RESULT" --arg context "P2P browser tests" --arg description "$DESC" --arg target_url "https://github.com/$GH_REPO/actions/runs/$RUN_ID" '{state:$state,context:$context,description:$description,target_url:$target_url}' > /tmp/p2p-status.json
           curl --fail-with-body --silent --show-error -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
