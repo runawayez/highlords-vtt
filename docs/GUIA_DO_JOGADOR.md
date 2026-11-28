@@ -30,3 +30,9 @@ Sem conta. Se a conexão cair, o Highlords tenta reconectar sozinho e **seus ras
 ## Privacidade
 
 Você só recebe do mestre o que ele deixou você ver (cena atual, suas fichas, tokens visíveis). Ninguém precisa de conta e nada é guardado em servidor.
+
+## No celular e como app
+
+- **Vista:** o botão ao lado de "Início" alterna entre *Mapa + painel*, *Só painel* (chat e ficha em tela cheia) e *Só mapa*.
+- **Mapa:** arraste com um dedo para mover e use dois dedos (pinça) para dar zoom.
+- **Instalar:** no Chrome/Edge use "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início". O app instalado abre em tela cheia e carrega mais rápido, mas **a mesa continua precisando de internet** (a conexão é direta com o mestre).
