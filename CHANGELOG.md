@@ -4,6 +4,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+- **Novos modelos de ficha (8):** Cyberpunk RED, Pathfinder 2e, Savage Worlds, Shadowrun, Blades in the Dark, PbtA, Year Zero e GURPS (total de 17).
+- **Ajuda de conexão:** "Testar minha conexão" na entrada, faixa com a causa provável quando a mesa não conecta, diagnóstico copiável sem dados pessoais, e aviso ao mestre ao fechar a aba com jogadores conectados.
+
 - **PWA:** manifesto, ícones (incluindo mascarável), `theme-color` e service worker (rede primeiro, cache de reserva). O Highlords VTT pode ser instalado e a home abre sem rede; a mesa continua exigindo conexão P2P.
 - **Celular:** botão de vista (mapa + painel, só painel, só mapa), zoom por pinça no mapa, alvos de toque de 44 px, campos com fonte de 16 px (sem zoom automático do iOS) e áreas seguras.
 
