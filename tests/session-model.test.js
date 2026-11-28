@@ -35,3 +35,21 @@ test('editing a numeric sheet field does not retransmit an unchanged portrait',(
  const previous={campaignId:'c',activeSceneId:'s',tokens:[],characters:[{id:'sheet',name:'Hero',fields:[{id:'portrait',type:'portrait',value:'data:image/png;base64,'+'A'.repeat(10000)},{id:'hp',type:'number',value:'20',version:1}]}]};const next=structuredClone(previous);next.characters[0].fields[1].value='19';next.characters[0].fields[1].version=2;
  const delta=viewDelta(previous,next,1,2);assert.equal(JSON.stringify(delta).includes('data:image'),false);assert.deepEqual(mergeViewDelta(previous,delta,1),next);
 });
+
+test('aparência de token: cores, imagem e condições são validadas', () => {
+  const m = require('../p2p/assets/session-model.js');
+  assert.ok(m.TOKEN_COLORS.length >= 6 && m.TOKEN_CONDITIONS.length >= 10);
+  assert.equal(new Set(m.TOKEN_CONDITIONS.map((c) => c.id)).size, m.TOKEN_CONDITIONS.length);
+  assert.equal(m.validTokenAppearance({}), true);
+  assert.equal(m.validTokenAppearance({ color: m.TOKEN_COLORS[1].value, conditions: ['dead', 'prone'] }), true);
+  assert.equal(m.validTokenAppearance({ color: 'red' }), false);
+  assert.equal(m.validTokenAppearance({ color: 'url(javascript:alert(1))' }), false);
+  assert.equal(m.validTokenAppearance({ conditions: ['dead', 'dead'] }), false);
+  assert.equal(m.validTokenAppearance({ conditions: ['inexistente'] }), false);
+  assert.equal(m.validTokenAppearance({ conditions: m.TOKEN_CONDITIONS.slice(0, 9).map((c) => c.id) }), false);
+  assert.equal(m.validTokenAppearance({ conditions: 'dead' }), false);
+  assert.equal(m.validTokenImage('data:image/webp;base64,AAAA'), true);
+  assert.equal(m.validTokenImage('data:image/svg+xml;base64,AAAA'), false);
+  assert.equal(m.validTokenImage('http://exemplo.com/a.png'), false);
+  assert.equal(m.validTokenImage('data:image/png;base64,' + 'A'.repeat(16000)), false);
+});

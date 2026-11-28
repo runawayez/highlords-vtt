@@ -1,0 +1,27 @@
+/* Tokens: imagem, condições e o "apontar" no mapa. */
+.piece.has-image{background:#0b0b0e!important;color:transparent;text-shadow:none;overflow:visible}
+.piece.has-image .token-portrait{opacity:1;z-index:0;border-radius:inherit}
+.token-image{object-fit:cover}
+.token-conditions{position:absolute;left:50%;top:-11px;transform:translateX(-50%);display:flex;gap:1px;max-width:150%;padding:1px 3px;font-size:11px;line-height:1;background:#000c;border:1px solid #3a3a44;pointer-events:none;white-space:nowrap}
+.token-conditions i{font-style:normal}
+.piece.has-image::after{content:attr(data-name);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;padding:0 4px;font:600 10px var(--font-mono);color:#fff;background:#000b;white-space:nowrap;pointer-events:none;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+
+.token-style{display:grid;gap:6px;margin:8px 0}
+.token-style h4{margin:2px 0 0;font:600 10px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:#ff8ca3}
+.token-swatches,.token-condition-list{display:flex;flex-wrap:wrap;gap:4px}
+.token-swatches button{width:24px;min-width:24px;height:24px;min-height:24px;padding:0;border:2px solid #36363f}
+.token-swatches button[aria-pressed=true]{border-color:#fff;outline:2px solid #ed1742}
+.token-condition-list button{min-width:32px;min-height:30px;padding:2px 6px;font-size:14px;line-height:1}
+.token-condition-list button[aria-pressed=true]{background:#3a0c19;border-color:#ed1742}
+.token-image-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.token-image-row label{display:inline-flex;align-items:center;min-height:30px;padding:3px 9px;border:1px solid #36363f;background:#141419;font:10px var(--font-mono);cursor:pointer}
+.token-image-row label:hover{border-color:#74747e}
+
+.map-ping{position:absolute;width:0;height:0;z-index:30;pointer-events:none}
+.map-ping::before,.map-ping::after{content:'';position:absolute;left:-30px;top:-30px;width:60px;height:60px;border:3px solid #ed1742;border-radius:50%;opacity:0;animation:map-ping 1.6s ease-out 2}
+.map-ping::after{animation-delay:.35s}
+.map-ping span{position:absolute;left:12px;top:-34px;padding:2px 6px;font:600 11px var(--font-mono);color:#fff;background:#ed1742;white-space:nowrap}
+@keyframes map-ping{0%{transform:scale(.3);opacity:.95}100%{transform:scale(1.6);opacity:0}}
+.dock-ping[aria-pressed=true]{background:#ed1742;border-color:#ff4568;color:#fff}
+#board.pinging{cursor:crosshair}
+@media (prefers-reduced-motion:reduce){.map-ping::before,.map-ping::after{animation:none;opacity:.9}}
