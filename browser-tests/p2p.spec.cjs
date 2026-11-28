@@ -701,8 +701,10 @@ test('efeito CRT sincroniza entre home e mesa e conserva preferência',async({pa
 
 test('terminal cabe no desktop e permite rolagem natural em telas curtas',async({page})=>{
  await mockPeer(page);await page.setViewportSize({width:1280,height:720});await page.goto(url());await page.evaluate(()=>document.fonts.ready);
- expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
- await expect(page.locator('#join')).toBeInViewport();
+ // A entrada (navegação + terminal) cabe na primeira tela; as seções explicativas ficam abaixo.
+ expect(await page.evaluate(()=>document.querySelector('#entrada').getBoundingClientRect().bottom)).toBeLessThanOrEqual(720+1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+ await expect(page.locator('#join')).toBeInViewport({ratio:1});
  for(const size of [{width:320,height:640},{width:640,height:360}]){
   await page.setViewportSize(size);await page.locator('.home-guide summary').click();
   await page.locator('.terminal-footer').scrollIntoViewIfNeeded();await expect(page.locator('.terminal-footer')).toBeInViewport();
