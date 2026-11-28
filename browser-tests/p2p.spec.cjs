@@ -84,7 +84,7 @@ test('mestre transfere token, exclui e volta ao menu',async({page})=>{
 });
 test('ferramentas são botões e podem alternar',async({page})=>{
  await mockPeer(page);await page.goto(url());await createHost(page);
- await expect(page.locator('#toolButtons button')).toHaveCount(8);
+ await expect(page.locator('#toolButtons button')).toHaveCount(9);
  await page.locator('#tabTools').click();await page.locator('[data-tool="draw"]').click();
  await expect(page.locator('[data-tool="draw"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#board')).toHaveCSS('cursor',/cursor-brush\.svg/);

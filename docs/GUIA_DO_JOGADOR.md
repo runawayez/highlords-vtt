@@ -36,3 +36,11 @@ Você só recebe do mestre o que ele deixou você ver (cena atual, suas fichas, 
 - **Vista:** o botão ao lado de "Início" alterna entre *Mapa + painel*, *Só painel* (chat e ficha em tela cheia) e *Só mapa*.
 - **Mapa:** arraste com um dedo para mover e use dois dedos (pinça) para dar zoom.
 - **Instalar:** no Chrome/Edge use "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início". O app instalado abre em tela cheia e carrega mais rápido, mas **a mesa continua precisando de internet** (a conexão é direta com o mestre).
+
+## Não consigo entrar na mesa
+
+1. Na tela de entrada, clique em **Testar minha conexão**. Ele consulta servidores STUN públicos (os mesmos que a mesa já usa) e diz se a sua rede permite conexão direta.
+2. Se a conexão falhar, uma faixa vermelha explica o provável motivo: mestre offline, sem internet, ou rede que bloqueia conexões entre pessoas (alguns planos 4G/5G, Wi-Fi de empresa ou escola, VPN). Troque de rede (Wi-Fi ↔ dados móveis) ou desligue a VPN e use **Tentar agora**.
+3. **Copiar diagnóstico** gera um texto sem código de mesa e sem nomes, que pode ser colado numa issue ou enviado ao mestre.
+
+O Highlords VTT não usa servidor de retransmissão (TURN): quando a rede bloqueia a conexão direta, a única saída é trocar de rede.

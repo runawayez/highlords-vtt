@@ -76,7 +76,7 @@ addEventListener('DOMContentLoaded',()=>{
   $('applySceneDimensions').onclick=()=>dispatch('scene:dimensions',{width:Number($('sceneWidth').value),height:Number($('sceneHeight').value)});
   $('matchMapDimensions').onclick=()=>{const img=$('map');if(!img.naturalWidth)return announce('Adicione um mapa primeiro');const factor=Math.min(1,4096/Math.max(img.naturalWidth,img.naturalHeight));const width=Math.round(img.naturalWidth*factor),height=Math.round(img.naturalHeight*factor);if(Math.min(width,height)<240)return announce('O mapa precisa ter pelo menos 240 px em cada dimensão');dispatch('scene:dimensions',{width,height})};
   const previousRender=renderWorkspace;renderWorkspace=()=>{previousRender();if(document.activeElement!==$('sceneWidth'))$('sceneWidth').value=boardWidth();if(document.activeElement!==$('sceneHeight'))$('sceneHeight').value=boardHeight()};
-  const keys={v:'pan',b:'draw',l:'line',r:'rectangle',o:'ellipse',e:'eraser',m:'ruler',f:'reveal'};
+  const keys={v:'pan',b:'draw',l:'line',r:'rectangle',o:'ellipse',e:'eraser',m:'ruler',f:'reveal',w:'wall'};
   for(const [key,tool] of Object.entries(keys)){const button=$('toolButtons').querySelector('[data-tool="'+tool+'"]');button.title+=' ('+key.toUpperCase()+')';button.setAttribute('aria-keyshortcuts',key)}
   document.addEventListener('keydown',e=>{
     if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable||e.ctrlKey||e.metaKey||e.altKey)return;
