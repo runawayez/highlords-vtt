@@ -851,3 +851,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* The board owns pointer gestures; keep ordinary text editing available in its controls. */
 #board input,#board textarea,#board [contenteditable="true"]{user-select:text;-webkit-user-select:text}
 #canvas img{-webkit-user-drag:none}
+
+/* Primeiros passos do mestre */
+.onboarding{position:absolute;right:12px;bottom:60px;z-index:20;width:min(250px,calc(100% - 24px));padding:10px 12px;border:1px solid #6b1830;background:#0b0b10f2;font:11px var(--font-mono);color:#d4d4e0}
+.onboarding[hidden]{display:none}
+.onboarding-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.onboarding-head strong{color:#ff8ca3;font:700 10px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+.onboarding-head button{padding:2px 6px;font:600 9px var(--font-mono);border:1px solid #36363f;background:transparent;color:#a6a6b2;cursor:pointer}
+.onboarding ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.onboarding li button{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:4px 8px;text-align:left;font:600 11px var(--font-mono);border:1px solid #2b2b33;background:#101014;color:#e6e6ee;cursor:pointer}
+.onboarding li button::before{content:'○';color:#ed1742}
+.onboarding li[data-feito='1'] button{color:#7a7a86;text-decoration:line-through}
+.onboarding li[data-feito='1'] button::before{content:'✓';color:#9be7b0}
+@media (max-width:800px){.onboarding{right:8px;bottom:8px;width:200px;font-size:10px}}
