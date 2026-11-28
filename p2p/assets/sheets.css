@@ -5,8 +5,6 @@
 .char-create .template-hint{flex:1 0 100%;margin:2px 0 0;font:10px/1.6 var(--font-mono);color:#a6a6b0}
 
 .system-tag{padding:3px 7px;font:600 9px var(--font-mono);letter-spacing:.5px;text-transform:uppercase;color:#ff8ca3;border:1px solid #6b1830;background:#240610}
-.sheet-title .open-wide{border:1px solid #5a1426;padding:5px 9px;color:#ffb7c5}
-.sheet-title .open-wide:hover{border-color:#ed1742;color:#fff}
 
 .sheet-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;padding:8px;border:1px solid #303036;background:#08080b}
 .sheet-toolbar button,.sheet-toolbar .sheet-import{min-height:30px;padding:4px 10px;font:600 10px var(--font-mono);cursor:pointer}
