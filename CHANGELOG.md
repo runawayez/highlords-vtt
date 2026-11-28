@@ -4,6 +4,8 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+- Nova marca: hexágono com um H e uma gema, no lugar do cálice (navbar, favicon e README).
+
 - Aba Fichas reorganizada: lista de fichas (uma por vez), barra única de ações agrupada em *Ficha* e *Rolagens*, criação/importação recolhidas em "Nova ficha" e botões duplicados removidos do cartão.
 
 - O efeito CRT (scanlines) agora vem **desativado** por padrão; a escolha continua salva no navegador.
