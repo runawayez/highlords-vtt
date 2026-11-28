@@ -4,6 +4,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+- **Paredes e visão dinâmica:** ferramenta *Parede*, raio de visão por token e névoa revelada em tempo real, bloqueada pelas paredes (cálculo no mestre; jogadores não recebem as paredes). Lógica pura em `vision.js` com testes.
+- **Primeiros passos do mestre:** cartão com 4 passos que se marcam sozinhos.
+- **Limpeza:** removido CSS morto da antiga página inicial.
+
 - **Novos modelos de ficha (8):** Cyberpunk RED, Pathfinder 2e, Savage Worlds, Shadowrun, Blades in the Dark, PbtA, Year Zero e GURPS (total de 17).
 - **Ajuda de conexão:** "Testar minha conexão" na entrada, faixa com a causa provável quando a mesa não conecta, diagnóstico copiável sem dados pessoais, e aviso ao mestre ao fechar a aba com jogadores conectados.
 

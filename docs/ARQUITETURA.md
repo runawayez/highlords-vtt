@@ -24,6 +24,11 @@ Jogador ──ação──▶ Mestre (valida, aplica, grava) ──projeção po
 | `assets/session-actions.js` | Ações atômicas da preparação (`table:*`) |
 | `assets/session.js` | Interface de preparação e sessão (biblioteca, propriedades rápidas, combate) |
 | `assets/token-style.js` | Cor, imagem e condições do token; apontar no mapa |
+| `assets/vision.js` | Modelo puro: paredes, polígono de visão por ray casting e pertinência de ponto |
+| `assets/conexao.js` | Ajuda de conexão: teste de rede (STUN), faixa de diagnóstico e aviso ao mestre |
+| `assets/onboarding.js` | Cartão "Primeiros passos" do mestre |
+| `assets/mobile.js` / `mobile.css` | Vistas do painel no celular e zoom por pinça |
+| `assets/pwa.js` e `sw.js` | Registro do service worker (rede primeiro, cache de reserva) |
 | `assets/sync.js` | Diferenças (deltas) por destinatário com recuperação por snapshot |
 | `assets/workspace.js` · `release11.js` · `terminal.js` · `home.js` | Composição da mesa, interação do mapa, home e preferências visuais |
 | `assets/vendor/peerjs.min.js` | PeerJS 1.5.5 (MIT), versionado |

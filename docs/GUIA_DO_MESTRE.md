@@ -64,3 +64,15 @@ Aba **Fichas**: escolha um **modelo** (ou *Em branco*), dê um nome e **Criar fi
 | "Sem conexão com o mestre" para o jogador | Verifique se a sua aba continua aberta e online; o jogador reconecta sozinho em instantes. |
 | Mapa não carrega | Use PNG/JPEG/WebP de até 6 MB. |
 | Rolagem de ficha dá erro | Veja a mensagem (ela cita o campo); confira as fórmulas em *Editar estrutura*. |
+
+## Paredes e visão dinâmica
+
+1. **Névoa:** ative a névoa de guerra (aba *Mestre*).
+2. **Paredes:** escolha a ferramenta **▮ Parede** (atalho `W`) e arraste para desenhar segmentos. Só você vê as paredes; os jogadores nunca as recebem. A **borracha** apaga uma parede e *Limpar paredes* apaga todas da cena (limite de 300 por cena).
+3. **Visão:** selecione um token e informe o **Raio de visão** (em pixels do mapa, 0 a 2000). Com a névoa ativa, a área que o token enxerga é revelada em tempo real para os jogadores e as paredes bloqueiam a luz. Tokens de jogadores fora dessa área ficam ocultos.
+
+Limites desta versão: a visão é compartilhada por todos os jogadores (não há visão individual), não acumula "exploração" (o que sai do campo de visão volta a ficar coberto; use *Revelar* para áreas permanentes) e não há portas ou luzes coloridas.
+
+## Primeiros passos do mestre
+
+Ao abrir uma mesa vazia aparece o cartão **Primeiros passos** (mapa, convite, ficha e token). Os passos se marcam sozinhos e **Dispensar** o esconde neste navegador.

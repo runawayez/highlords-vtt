@@ -22,6 +22,7 @@ addEventListener("DOMContentLoaded", () => {
     ellipse: "M20 12a8 6 0 1 1-16 0 8 6 0 1 1 16 0",
     eraser: "m4 14 9-9 7 7-8 8H9l-5-6m5-5 7 7",
     ruler: "m3 16 13-13 5 5L8 21zm6-6 3 3m1-7 3 3",
+    wall: "M3 4h18v6H3zM3 14h18v6H3zM9 4v6m6 4v6",
     reveal:
       "M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7m12 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   };

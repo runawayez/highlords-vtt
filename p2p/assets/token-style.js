@@ -112,11 +112,33 @@ function appendTokenStyleControls(panel, token) {
     condicoes.append(b);
   }
 
-  caixa.append(titulo('Cor'), cores, titulo('Imagem'), imagem, titulo('Condições'), condicoes);
+  const visao = document.createElement('div');
+  visao.className = 'token-vision-row';
+  const rotuloVisao = document.createElement('label');
+  rotuloVisao.textContent = 'Raio de visão (px, 0 = sem visão)';
+  const campoVisao = document.createElement('input');
+  campoVisao.type = 'number';
+  campoVisao.min = '0';
+  campoVisao.max = '2000';
+  campoVisao.step = '10';
+  campoVisao.id = 'tokenVision';
+  campoVisao.value = String(token.vision || 0);
+  campoVisao.setAttribute('aria-label', 'Raio de visão do token em pixels');
+  campoVisao.onchange = () => {
+    const raio = Math.round(Number(campoVisao.value));
+    if (!Number.isFinite(raio) || raio < 0 || raio > 2000) { campoVisao.value = String(token.vision || 0); return announce('Raio de visão: de 0 a 2000.'); }
+    dispatch('token:vision', { id: token.id, radius: raio });
+  };
+  rotuloVisao.append(campoVisao);
+  visao.append(rotuloVisao);
+
+  caixa.append(titulo('Cor'), cores, titulo('Imagem'), imagem, titulo('Condições'), condicoes, titulo('Visão (névoa dinâmica)'), visao);
   panel.append(caixa);
 }
 
 addEventListener('DOMContentLoaded', () => {
+  const limparParedes = document.getElementById('wallClear');
+  if (limparParedes) limparParedes.onclick = () => { if (confirm('Apagar todas as paredes desta cena?')) dispatch('wall:clear', {}); };
   const dock = document.getElementById('sessionDock');
   if (dock) {
     const botao = document.createElement('button');
