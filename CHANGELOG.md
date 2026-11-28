@@ -4,6 +4,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+- **PWA:** manifesto, ícones (incluindo mascarável), `theme-color` e service worker (rede primeiro, cache de reserva). O Highlords VTT pode ser instalado e a home abre sem rede; a mesa continua exigindo conexão P2P.
+- **Celular:** botão de vista (mapa + painel, só painel, só mapa), zoom por pinça no mapa, alvos de toque de 44 px, campos com fonte de 16 px (sem zoom automático do iOS) e áreas seguras.
+
 - Nova marca: hexágono com um H e uma gema, no lugar do cálice (navbar, favicon e README).
 
 - Aba Fichas reorganizada: lista de fichas (uma por vez), barra única de ações agrupada em *Ficha* e *Rolagens*, criação/importação recolhidas em "Nova ficha" e botões duplicados removidos do cartão.

@@ -166,6 +166,7 @@
     lista.hidden = !cartoes.length;
     el('sheetEmpty').hidden = cartoes.length > 0;
     if (!cartoes.length) el('sheetNew').open = true;
+    el('sheetNew').hidden = !hostMode;
     el('sheetImportLabel').hidden = !hostMode;
     el('sheetActions').hidden = !hostMode || !cartoes.length;
     el('sheetToolbar').hidden = !cartoes.length;
