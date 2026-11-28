@@ -1,0 +1,32 @@
+# Guia do jogador
+
+## Entrar
+
+1. Abra o link que o mestre enviou (ou abra o site e cole o convite).
+2. Escolha um apelido e clique em **Sentar à mesa**.
+3. Aguarde a mensagem de sincronização. Pronto.
+
+Sem conta. Se a conexão cair, o Highlords tenta reconectar sozinho e **seus rascunhos de ficha continuam neste navegador**.
+
+## O que você vê e faz
+
+- **Mapa**: arraste para mover a câmera, role para dar zoom. Você só move os tokens que o mestre atribuiu a você.
+- **Apontar**: botão *Apontar* (ou `Alt` + clique) mostra um ponto no mapa para todos.
+- **Chat e dados**: escreva uma mensagem ou role. `/r 1d20+5 ataque` rola; `/gr 1d20` faz uma rolagem **secreta** (só você e o mestre veem). A notação completa está em [Dados](DADOS.md).
+- **Ficha**: aba *Fichas*. Edite os campos que o mestre liberou. As alterações são enviadas sozinhas após uma pausa na digitação (o `↵` envia na hora). Clique no 🎲 de uma perícia para rolar usando os valores da ficha.
+  - **Ficha completa** abre em tela ampla; **Imprimir** gera um PDF.
+  - Se o mesmo campo mudou em outro lugar, o Highlords mostra um aviso e você escolhe entre *Aplicar meu rascunho* e *Usar valor recebido*.
+- **Vantagem/Desvantagem**: ligue antes de rolar um d20; também vale para rolagens da ficha.
+
+## Se algo der errado
+
+| Sintoma | O que fazer |
+| --- | --- |
+| Não consigo entrar | Tente outra rede (dados móveis) ou outro navegador. Peça ao mestre para confirmar que a aba dele está aberta. |
+| "Sem conexão" | Aguarde alguns segundos; o cliente reconecta sozinho. Seus rascunhos ficam guardados. |
+| Não vejo minha ficha | O mestre precisa atribuí-la a você. Se você trocou de navegador, ele deve usar *Recuperar acesso*. |
+| Perdi a identidade ao limpar os dados do navegador | Avise o mestre: ele transfere sua ficha para o novo navegador. |
+
+## Privacidade
+
+Você só recebe do mestre o que ele deixou você ver (cena atual, suas fichas, tokens visíveis). Ninguém precisa de conta e nada é guardado em servidor.

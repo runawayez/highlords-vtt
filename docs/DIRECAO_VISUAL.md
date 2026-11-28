@@ -14,13 +14,18 @@ Exportar e Início continuam como ações diretas no cabeçalho. O botão de pai
 
 Esta revisão mantém a versão 1.1 e os formatos existentes. `assets/terminal.js` cuida apenas das abas de entrada e preferência CRT; `assets/terminal.css` define a apresentação. Nenhum transporte simulado, contador inventado ou persistência de demonstração do HTML de referência foi incorporado. A autoridade do mestre, permissões, sincronização P2P, fichas e backups continuam nos componentes reais.
 
-Prévia da entrada: [interface-home.png](interface-home.png). A captura da mesa em `p2p/assets/table-preview.png` mostra uma campanha demonstrativa dentro da aplicação real.
+Prévia da entrada: [interface-home-1.1.png](img/interface-home-1.1.png). A captura da mesa em `p2p/assets/table-preview.png` mostra uma campanha demonstrativa dentro da aplicação real.
 
 
-A evolução de sessão acrescenta a biblioteca visual em uma janela de preparação, propriedades contextuais de token (painel inferior no celular) e combate recolhível sobre o mapa. A barra inferior oferece acesso a notas, marcadores, grade, prévia e busca, com rolagem horizontal em telas estreitas. **Mestre** identifica os controles detalhados da cena. Os novos controles isolam gestos de ponteiro para não iniciar pan no mapa. Veja [interface-library.png](interface-library.png) e [SESSAO_E_PREPARACAO.md](SESSAO_E_PREPARACAO.md).
+A evolução de sessão acrescenta a biblioteca visual em uma janela de preparação, propriedades contextuais de token (painel inferior no celular) e combate recolhível sobre o mapa. A barra inferior oferece acesso a notas, marcadores, grade, prévia e busca, com rolagem horizontal em telas estreitas. **Mestre** identifica os controles detalhados da cena. Os novos controles isolam gestos de ponteiro para não iniciar pan no mapa. Veja [interface-library-1.1.png](img/interface-library-1.1.png) e [SESSAO_E_PREPARACAO.md](SESSAO_E_PREPARACAO.md).
 
 
 Os comandos de zoom/enquadramento e os recursos da sessão compartilham uma barra inferior centralizada, com borda e espaçamento comuns. No desktop ficam lado a lado; em telas até 800 px, o menu usa a primeira linha e o zoom ocupa a segunda com a mesma largura. Instruções de colocação de marcador existem somente enquanto o modo está ativo, encerrando ao marcar, cancelar, fechar o editor, trocar de cena ou sair da mesa.
 
 
 A navegação do mapa bloqueia seleção e arraste nativo de imagens/textos na superfície, preservando edição e seleção nos campos. Perda da captura do ponteiro, foco, visibilidade ou troca de ferramenta/cena encerra o gesto em andamento. Arrastar sobre um token sem permissão de movimento desloca a câmera, mantendo o token inalterado; o cursor e a dica explicam esse comportamento. Botões auxiliares não iniciam movimento de token.
+
+
+## Página inicial da 1.2
+
+A home passou a ter navbar fixa (Jogar, Como funciona, Recursos, Sistemas, Privacidade, Perguntas), com menu recolhível até 980 px, e seções abaixo da entrada. O terminal de entrada continua na primeira tela, à direita do texto no desktop e logo abaixo do título no celular. As seções reutilizam os cartões de bordas finas e a tipografia do terminal; a gratuidade segue no rodapé e no destaque inicial. Estilos em `p2p/assets/home.css`, comportamento em `home.js`.

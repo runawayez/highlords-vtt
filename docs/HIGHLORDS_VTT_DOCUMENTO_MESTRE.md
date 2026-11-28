@@ -316,7 +316,7 @@ As descrições históricas da Alpha acima não representam a implementação at
 
 ## Evolução 1.1
 
-Implementação descrita nas [notas de lançamento](../RELEASE_1.1.md). A biblioteca IndexedDB mantém campanhas por `campaignId` e cinco checkpoints por campanha, preservando os stores e as chaves de identidade anteriores. Rascunhos pendentes são locais à campanha e identidade; versões e permissões do mestre continuam prevalecendo na recuperação. Cada cena tem dimensões próprias (240–4096 px), com 1200 × 800 como padrão legado. Tokens podem vincular fichas/retratos e um recurso, sem conceder acesso adicional a jogadores. A configuração de TURN permanece inalterada.
+Implementação descrita nas [notas de lançamento](releases/1.1.md). A biblioteca IndexedDB mantém campanhas por `campaignId` e cinco checkpoints por campanha, preservando os stores e as chaves de identidade anteriores. Rascunhos pendentes são locais à campanha e identidade; versões e permissões do mestre continuam prevalecendo na recuperação. Cada cena tem dimensões próprias (240–4096 px), com 1200 × 800 como padrão legado. Tokens podem vincular fichas/retratos e um recurso, sem conceder acesso adicional a jogadores. A configuração de TURN permanece inalterada.
 
 
 ### Direção visual da 1.1
@@ -342,3 +342,8 @@ Por decisão do projeto, a home e a mesa adotam a mesma linguagem de terminal pr
 ## Preparação e sessão — evolução 1.1
 
 A biblioteca visual separa a preparação da condução da mesa. Modelos de token, encontros reutilizáveis, notas e marcadores por cena, combate independente de sistema, alinhamento guiado da grade, propriedades rápidas, busca de comandos e prévia por jogador são integrados à campanha e ao backup existente. A biblioteca e as notas privadas ficam fora das projeções P2P. O protocolo pode enviar diferenças por destinatário, incluindo campos de ficha, com sequência por conexão e recuperação por snapshot; clientes legados continuam compatíveis. Veja [SESSAO_E_PREPARACAO.md](SESSAO_E_PREPARACAO.md) para uso, limites, persistência e validação. A identidade terminal, gratuidade e TURN desativado permanecem.
+
+
+## Versão 1.2 (28/11/2026)
+
+A 1.2 adiciona motor de dados universal e rolagem secreta, fichas por sistema (modelos opcionais, fórmulas de rolagem, visão ampla, impressão, importação/exportação), tokens com cor/imagem/condições, apontar no mapa, nova página inicial com navegação e FAQ, licença **MIT** e documentação reorganizada em `docs/README.md`. PeerJS passou a ser hospedado no repositório e o protótipo legado em Node foi removido (as menções a `server.js`/`public/` acima são históricas). Decisões inalteradas: sem contas, sem servidor de campanhas, TURN desativado, independente de sistema. Veja [releases/1.2.md](releases/1.2.md) e [ANALISE_LANCAMENTO.md](ANALISE_LANCAMENTO.md).
