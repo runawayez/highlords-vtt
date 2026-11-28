@@ -34,7 +34,7 @@ Sem cadastro, sem instalação. O navegador do mestre precisa ficar aberto duran
 - **Mapas e cenas**: várias cenas, grade quadrada ou hexagonal calibrável, zoom, régua, desenho livre e formas, camadas com visibilidade/bloqueio/privacidade, *apontar no mapa* (Alt + clique).
 - **Névoa de guerra**: com a névoa ativa, o jogador recebe só a parte revelada do mapa.
 - **Tokens**: cor, imagem, 12 condições genéricas, barra de recurso ligada à ficha, seleção em grupo, alinhar/distribuir, transferir entre cenas, controle por jogador.
-- **Fichas para qualquer sistema**: campos livres (texto, número, recurso, lista, inventário, retrato, **rolagem**), com [modelos opcionais](docs/FICHAS_E_SISTEMAS.md) de D&D 5e, Tormenta20, Ordem Paranormal, Call of Cthulhu 7e, Fate, Mundo das Trevas, OSR e NPC. Clique no dado da perícia para rolar. Visão ampla, impressão/PDF, exportar e importar ficha.
+- **Fichas para qualquer sistema**: campos livres (texto, número, recurso, lista, inventário, retrato, **rolagem**), com [modelos opcionais](docs/FICHAS_E_SISTEMAS.md) de D&D 5e, Pathfinder 2e, Cyberpunk RED, Tormenta20, Ordem Paranormal, Call of Cthulhu 7e, Shadowrun, Savage Worlds, Blades in the Dark, PbtA, Year Zero, GURPS, Fate, Mundo das Trevas, OSR e NPC. Clique no dado da perícia para rolar. Visão ampla, impressão/PDF, exportar e importar ficha.
 - **Dados universais**: `2d20kh1`, `4d6dl1`, `d%`, `4dF`, `6d10>=8`, `3d6!`… com **rolagem secreta** e comandos `/r`. [Notação completa](docs/DADOS.md).
 - **Combate**: iniciativa, turnos e rodadas sem regras de sistema.
 - **Preparação**: biblioteca de mapas, modelos de token e encontros; notas privadas e marcadores por cena; prévia do que cada jogador vê; busca de comandos (Ctrl + K).
