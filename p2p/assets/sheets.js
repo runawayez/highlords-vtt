@@ -10,57 +10,8 @@ const sheetKinds = {
   list: "Lista",
   inventory: "Inventário",
   portrait: "Retrato",
+  roll: "Rolagem (fórmula)",
 };
-function validSheetValue(type, value, format) {
-  if (typeof value !== "string" || value.length > 5000) return false;
-  if (type === "portrait")
-    return (
-      !value ||
-      /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)
-    );
-  if (type === "number") return value === "" || Number.isFinite(Number(value));
-  if (type === "resource") {
-    try {
-      const a = JSON.parse(value);
-      return (
-        Array.isArray(a) &&
-        a.length === 2 &&
-        a.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e9)
-      );
-    } catch {
-      return false;
-    }
-  }
-  if (type === "inventory" || type === "list") {
-    // Older campaigns used plain text; keep it readable and editable until converted explicitly.
-    if (type === "inventory" && format !== "items") return true;
-    try {
-      const a = JSON.parse(value);
-      return (
-        Array.isArray(a) &&
-        a.length <= 60 &&
-        a.every(
-          (r) =>
-            r &&
-            typeof r === "object" &&
-            !Array.isArray(r) &&
-            typeof r.name === "string" &&
-            r.name.length <= 200 &&
-            (type === "list"
-              ? typeof r.done === "boolean"
-              : Number.isFinite(r.quantity) &&
-                r.quantity >= 0 &&
-                r.quantity <= 1e6 &&
-                typeof r.notes === "string" &&
-                r.notes.length <= 500),
-        )
-      );
-    } catch {
-      return false;
-    }
-  }
-  return true;
-}
 function sheetKey(id, fieldId) {
   return id + ":" + (fieldId || "text");
 }
@@ -235,16 +186,55 @@ function bindSheetInput(input, c, f) {
   input.oninput = () => editSheetDraft(c.id, id, input.value);
   return input;
 }
+/* Ficha com os rascunhos locais aplicados: rolar um campo usa o que a pessoa acabou de digitar. */
+function sheetCharacterView(c) {
+  return {
+    ...c,
+    fields: (c.fields || []).map((f) => {
+      const d = sheetDrafts.get(sheetKey(c.id, f.id));
+      return d && typeof d.value === "string" ? { ...f, value: d.value } : f;
+    }),
+  };
+}
+function rollSheetField(c, f) {
+  const vista = sheetCharacterView(c);
+  const campo = vista.fields.find((x) => x.id === f.id) || f;
+  const resolvida = HLSheet.resolverFormula(HLSheet.formulaDoCampo(campo), vista, campo);
+  if (!resolvida.ok) {
+    announce(resolvida.erro);
+    return false;
+  }
+  return HLDiceUI.enviarRolagem(resolvida.expressao, { rotulo: c.name + " · " + f.name });
+}
+const sheetDisplays = [
+  ["", "Número simples"],
+  ["mod", "Com modificador d20 (±)"],
+  ["cthulhu", "Com metade e quinto (%)"],
+];
+function sheetBadgeText(display, raw) {
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return "";
+  if (display === "mod") return HLSheet.textoComSinal(HLSheet.modificadorD20(v));
+  if (display === "cthulhu") return "½ " + Math.floor(v / 2) + " · ⅕ " + Math.floor(v / 5);
+  return "";
+}
 function renderSheetBlock(c, f) {
-  const box = sheetElement("div", undefined, "sheet-block");
+  const key = sheetKey(c.id, f.id),
+    value = sheetDrafts.get(key)?.value ?? f.value,
+    allowed = hostMode || (c.owner === myId && f.editableByOwner !== false),
+    compact = ["text", "number", "resource", "roll"].includes(f.type);
+  const box = sheetElement("div", undefined, "sheet-block field-type-" + f.type + (compact ? " field-compact" : " field-wide"));
   const heading = sheetElement("div", undefined, "block-heading");
   heading.append(sheetElement("label", f.name));
-  if (f.visibility === "master")
-    heading.append(sheetElement("span", "Só mestre", "badge"));
+  if (f.visibility === "master") heading.append(sheetElement("span", "Só mestre", "badge"));
+  if (allowed) {
+    const save = sheetButton("↵", () => saveSheetDraft(c.id, f.id));
+    save.className = "save-field";
+    save.title = "Salvar " + f.name + " agora (o envio também é automático)";
+    save.setAttribute("aria-label", "Salvar " + f.name);
+    heading.append(save);
+  }
   box.append(heading);
-  const allowed = hostMode || (c.owner === myId && f.editableByOwner !== false);
-  const key = sheetKey(c.id, f.id),
-    value = sheetDrafts.get(key)?.value ?? f.value;
   function emit(v) {
     editSheetDraft(c.id, f.id, v);
   }
@@ -292,6 +282,14 @@ function renderSheetBlock(c, f) {
       pair = [0, 0];
     }
     const row = sheetElement("div", undefined, "resource-row");
+    const meter = sheetElement("div", undefined, "resource-meter");
+    meter.setAttribute("aria-hidden", "true");
+    const fill = sheetElement("span");
+    meter.append(fill);
+    const paint = () => {
+      const max = Number(pair[1]);
+      fill.style.width = max > 0 ? Math.max(0, Math.min(100, (Number(pair[0]) / max) * 100)) + "%" : "0%";
+    };
     for (let i = 0; i < 2; i++) {
       const input = sheetElement("input");
       input.type = "number";
@@ -302,11 +300,13 @@ function renderSheetBlock(c, f) {
       input.oninput = () => {
         pair[i] = Number(input.value);
         emit(JSON.stringify(pair));
+        paint();
       };
       row.append(input);
       if (!i) row.append(sheetElement("span", "/"));
     }
-    box.append(row);
+    paint();
+    box.append(row, meter);
   } else if (["inventory", "list"].includes(f.type) && (f.type === "list" || (sheetDrafts.get(key)?.format || f.format) === "items")) {
     let rows;
     try {
@@ -402,10 +402,39 @@ function renderSheetBlock(c, f) {
     );
     if (input.tagName === "INPUT")
       input.type = f.type === "number" && (value === "" || Number.isFinite(Number(value))) ? "number" : "text";
-    input.setAttribute("aria-label", f.name);
-    input.maxLength = 5000;
+    input.setAttribute("aria-label", f.type === "roll" ? "Fórmula de " + f.name : f.name);
+    input.maxLength = f.type === "roll" ? 200 : 5000;
+    if (f.type === "roll") input.placeholder = "Ex.: 1d20+{Força:mod}";
     bindSheetInput(input, c, f);
-    box.append(input);
+    if (f.type === "number" || f.type === "roll") {
+      const row = sheetElement("div", undefined, f.type === "number" ? "number-row" : "roll-row");
+      if (f.type === "roll") {
+        const die = sheetButton("🎲 Rolar", () => rollSheetField(c, f));
+        die.className = "roll-btn roll-main";
+        die.setAttribute("aria-label", "Rolar " + f.name);
+        die.title = "Rolar " + f.name;
+        row.append(die, input);
+      } else {
+        row.append(input);
+        if (f.display) {
+          const badge = sheetElement("span", sheetBadgeText(f.display, value), "stat-badge");
+          badge.title = f.display === "mod" ? "Modificador" : "Metade e quinto do valor";
+          input.addEventListener("input", () => {
+            badge.textContent = sheetBadgeText(f.display, input.value);
+          });
+          row.append(badge);
+        }
+        const formula = HLSheet.formulaDoCampo(f);
+        if (formula) {
+          const die = sheetButton("🎲", () => rollSheetField(c, f));
+          die.className = "roll-btn";
+          die.setAttribute("aria-label", "Rolar " + f.name);
+          die.title = "Rolar " + f.name + " (" + formula + ")";
+          row.append(die);
+        }
+      }
+      box.append(row);
+    } else box.append(input);
     if (allowed && ["inventory", "list"].includes(f.type))
       box.append(
         sheetButton("Converter texto em itens", () => {
@@ -429,33 +458,7 @@ function renderSheetBlock(c, f) {
   status.dataset.sheetStatus = key;
   status.setAttribute("role", "status");
   box.append(status);
-  if (allowed)
-    box.append(
-      sheetButton("Salvar " + f.name, () => saveSheetDraft(c.id, f.id)),
-    );
   if (hostMode) {
-    const actions = sheetElement("div", undefined, "block-actions");
-    actions.append(
-      sheetButton("Subir", () =>
-        dispatch("character:field:order", {
-          id: c.id,
-          fieldId: f.id,
-          direction: -1,
-        }),
-      ),
-      sheetButton("Descer", () =>
-        dispatch("character:field:order", {
-          id: c.id,
-          fieldId: f.id,
-          direction: 1,
-        }),
-      ),
-      sheetButton("Excluir campo", () => {
-        if (confirm("Excluir o campo " + f.name + "?"))
-          dispatch("character:field:remove", { id: c.id, fieldId: f.id });
-      }),
-    );
-    box.append(actions);
     const settings = sheetElement("details", undefined, "block-settings");
     settings.dataset.details = c.id + ":" + f.id;
     settings.append(sheetElement("summary", "Configurar campo"));
@@ -484,14 +487,30 @@ function renderSheetBlock(c, f) {
     editable.setAttribute("aria-label", "Permitir editar " + f.name);
     const editLabel = sheetElement("label", " Jogador pode editar");
     editLabel.prepend(editable);
-    [name, group, visibility, editable].forEach((el, i) => {
+    const controls = [name, group, visibility, editable];
+    let display, formula;
+    if (f.type === "number") {
+      display = sheetElement("select");
+      display.setAttribute("aria-label", "Exibição de " + f.name);
+      for (const [value, label] of sheetDisplays) {
+        const option = sheetElement("option", label);
+        option.value = value;
+        display.append(option);
+      }
+      display.value = f.display || "";
+      formula = sheetElement("input");
+      formula.value = f.roll || "";
+      formula.maxLength = 200;
+      formula.placeholder = "Fórmula de rolagem, ex.: 1d20+{valor}";
+      formula.setAttribute("aria-label", "Fórmula de rolagem de " + f.name);
+      controls.push(display, formula);
+    }
+    controls.forEach((el, i) => {
       el.dataset.builder = c.id + ":" + f.id + ":" + i;
     });
+    settings.append(name, group, visibility, editLabel);
+    if (display) settings.append(display, formula);
     settings.append(
-      name,
-      group,
-      visibility,
-      editLabel,
       sheetButton("Aplicar configuração", () =>
         dispatch("character:field:configure", {
           id: c.id,
@@ -500,9 +519,24 @@ function renderSheetBlock(c, f) {
           section: group.value,
           visibility: visibility.value,
           editableByOwner: editable.checked,
+          ...(display ? { display: display.value, roll: formula.value.trim() } : {}),
         }),
       ),
     );
+    const actions = sheetElement("div", undefined, "block-actions");
+    actions.append(
+      sheetButton("Subir", () =>
+        dispatch("character:field:order", { id: c.id, fieldId: f.id, direction: -1 }),
+      ),
+      sheetButton("Descer", () =>
+        dispatch("character:field:order", { id: c.id, fieldId: f.id, direction: 1 }),
+      ),
+      sheetButton("Excluir campo", () => {
+        if (confirm("Excluir o campo " + f.name + "?"))
+          dispatch("character:field:remove", { id: c.id, fieldId: f.id });
+      }),
+    );
+    settings.append(actions);
     box.append(settings);
   }
   return box;
@@ -567,6 +601,13 @@ function renderSheets(players) {
     card.dataset.character = c.id;
     const head = sheetElement("div", undefined, "sheet-title");
     head.append(sheetElement("strong", c.name));
+    if (c.system) head.append(sheetElement("span", c.system, "system-tag"));
+    const wideButton = sheetButton("Ficha completa", () => {
+      if (typeof openSheetWide === "function") openSheetWide(c.id);
+    });
+    wideButton.className = "open-wide";
+    wideButton.title = "Abrir esta ficha em tela ampla";
+    head.append(wideButton);
     card.append(head);
     if (hostMode) {
       const selector = sheetElement("select");
@@ -593,6 +634,13 @@ function renderSheets(players) {
         sheetButton("Duplicar / usar como modelo", () =>
           dispatch("character:duplicate", { id: c.id }),
         ),
+        sheetButton("Exportar ficha", () => {
+          if (typeof exportSheetFile === "function") exportSheetFile(c.id);
+        }),
+        sheetButton("Excluir ficha", () => {
+          if (confirm("Excluir a ficha " + c.name + "? Tokens ligados a ela perdem o vínculo."))
+            dispatch("character:remove", { id: c.id });
+        }),
       );
     }
     const text = bindSheetInput(sheetElement("textarea"), c);
@@ -606,15 +654,21 @@ function renderSheets(players) {
     card.append(status);
     if (hostMode || c.owner === myId)
       card.append(sheetButton("Salvar ficha", () => saveSheetDraft(c.id)));
-    let group = "";
+    let group = null,
+      groupName = null;
+    const sections = sheetElement("div", undefined, "sheet-sections");
     for (const f of c.fields || []) {
       if (!hostMode && f.visibility === "master") continue;
-      if (f.section && group !== f.section) {
-        group = f.section;
-        card.append(sheetElement("h4", group, "sheet-section"));
+      const name = f.section || "";
+      if (!group || groupName !== name) {
+        groupName = name;
+        group = sheetElement("section", undefined, "sheet-group");
+        if (name) group.append(sheetElement("h4", name, "sheet-section"));
+        sections.append(group);
       }
-      card.append(renderSheetBlock(c, f));
+      group.append(renderSheetBlock(c, f));
     }
+    card.append(sections);
     if (hostMode) {
       const builder = sheetElement("details", undefined, "block-builder");
       builder.dataset.details = c.id + ":new";
@@ -687,6 +741,7 @@ function renderSheets(players) {
     }
   for (const el of ch.querySelectorAll("details[data-details]"))
     if (openDetails.has(el.dataset.details)) el.open = true;
+  if (typeof applySheetFocus === "function") applySheetFocus();
   renderSheetsStatus();
   $("sheetsPanel").scrollTop = scroll;
   if (focusKey || focusBuilder) {

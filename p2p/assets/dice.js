@@ -172,6 +172,10 @@
         i++;
         return { tipo: 'grupo', dentro };
       }
+      if (proximo() === '-') {
+        i++;
+        return { tipo: 'negativo', dentro: fator(profundidade + 1) };
+      }
       const valor = numero();
       if (valor !== null) {
         if (proximo() === 'd' || proximo() === 'D') {
@@ -226,7 +230,8 @@
     const inicio = i;
     const ast = soma(0);
     const fim = i;
-    const expressao = texto.slice(inicio, fim).replace(/\s+/g, '');
+    // "1d20+-1" (modificador negativo vindo de uma fórmula) é exibido como "1d20-1".
+    const expressao = texto.slice(inicio, fim).replace(/\s+/g, '').replace(/\+-/g, '-').replace(/--/g, '+');
     if (expressao.length > LIMITES.tamanhoExpressao) throw new ErroDados('Expressão longa demais.');
     espacos();
     const rotulo = texto.slice(i).trim().slice(0, 80);
@@ -316,6 +321,10 @@
       if (no.tipo === 'dados') {
         const r = termoDados(no);
         return { valor: r.valor, texto: r.texto, sucessos: !!r.sucessos, detalheSucessos: r.sucessos };
+      }
+      if (no.tipo === 'negativo') {
+        const r = visitar(no.dentro);
+        return { ...r, valor: -r.valor, texto: '−' + r.texto };
       }
       if (no.tipo === 'grupo') {
         const r = visitar(no.dentro);

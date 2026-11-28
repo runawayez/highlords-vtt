@@ -118,3 +118,12 @@ test('interpreta comandos de chat', () => {
   assert.equal(D.interpretarComando('/ajuda').tipo, 'ajuda');
   assert.equal(D.interpretarComando('/xyz').tipo, 'desconhecido');
 });
+
+test('aceita modificador negativo e o exibe de forma limpa', () => {
+  const r = rolar('1d20+-1', 10);
+  assert.equal(r.total, 9);
+  assert.equal(r.expressao, '1d20-1');
+  assert.equal(rolar('1d20-(-2)', 10).total, 12);
+  assert.equal(rolar('-1+3').total, 2);
+  assert.equal(rolar('2d6+-2*2', 3, 4).total, 3);
+});
