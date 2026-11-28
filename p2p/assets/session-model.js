@@ -50,4 +50,8 @@ function calculateGridAlignment(a,b,cells=1){
  const size=Math.round(Math.hypot(b.x-a.x,b.y-a.y)/cells);if(size<20||size>150)return null;
  return {size,originX:((Math.round(a.x)%size)+size)%size,originY:((Math.round(a.y)%size)+size)%size};
 }
-if(typeof module!=='undefined')module.exports={emptyTabletop,emptySceneTable,validTabletop,projectedTabletop,captureTableFormation,placeTableFormation,calculateGridAlignment};
+const TOKEN_COLORS=[{value:'#b8272f',name:'Vermelho'},{value:'#2d6cb3',name:'Azul'},{value:'#2e8b57',name:'Verde'},{value:'#c9a227',name:'Amarelo'},{value:'#7a4bb0',name:'Roxo'},{value:'#1f9e9e',name:'Turquesa'},{value:'#6b6f78',name:'Cinza'},{value:'#e8e8ee',name:'Branco'}];
+const TOKEN_CONDITIONS=[{id:'dead',symbol:'💀',name:'Morto'},{id:'unconscious',symbol:'💤',name:'Inconsciente'},{id:'prone',symbol:'⬇️',name:'Caído'},{id:'stunned',symbol:'💫',name:'Atordoado'},{id:'blind',symbol:'🙈',name:'Cego'},{id:'poisoned',symbol:'🧪',name:'Envenenado'},{id:'burning',symbol:'🔥',name:'Em chamas'},{id:'frozen',symbol:'❄️',name:'Congelado'},{id:'bleeding',symbol:'🩸',name:'Sangrando'},{id:'shielded',symbol:'🛡️',name:'Protegido'},{id:'blessed',symbol:'✨',name:'Abençoado'},{id:'marked',symbol:'🎯',name:'Marcado'}];
+function validTokenImage(v){return typeof v==='string'&&v.length<=16000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)}
+function validTokenAppearance(t){return (t.color===undefined||TOKEN_COLORS.some(c=>c.value===t.color))&&(t.image===undefined||validTokenImage(t.image))&&(t.conditions===undefined||Array.isArray(t.conditions)&&t.conditions.length<=8&&new Set(t.conditions).size===t.conditions.length&&t.conditions.every(c=>TOKEN_CONDITIONS.some(x=>x.id===c)))}
+if(typeof module!=='undefined')module.exports={TOKEN_COLORS,TOKEN_CONDITIONS,validTokenImage,validTokenAppearance,emptyTabletop,emptySceneTable,validTabletop,projectedTabletop,captureTableFormation,placeTableFormation,calculateGridAlignment};

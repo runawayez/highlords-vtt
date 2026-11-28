@@ -48,8 +48,14 @@ function renderTokenBinding(node, token) {
 function decorateToken(el,token) {
   const c=state.characters.find(c=>c.id===token.characterId);
   el.title=token.name+' · '+(!state.layerPolicy?.tokens?.locked&&(hostMode||token.owner===myId)?'Você pode mover o token':'Arraste para mover o mapa · token sem permissão de movimento')+(c?' · Duplo clique para abrir a ficha':'');
+  if(token.image){const img=document.createElement('img');img.src=token.image;img.alt='';img.draggable=false;img.className='token-portrait token-image';el.prepend(img);el.classList.add('has-image');el.dataset.name=token.name}
+  if(token.conditions?.length){
+    const row=document.createElement('span');row.className='token-conditions';const names=[];
+    for(const id of token.conditions){const condition=TOKEN_CONDITIONS.find(x=>x.id===id);if(!condition)continue;const mark=document.createElement('i');mark.textContent=condition.symbol;mark.setAttribute('aria-hidden','true');row.append(mark);names.push(condition.name)}
+    if(names.length){row.setAttribute('role','img');row.setAttribute('aria-label','Condições: '+names.join(', '));el.title+=' · '+names.join(', ');el.append(row)}
+  }
   if(!c)return;
-  const portrait=(c.fields||[]).find(f=>f.type==='portrait'&&f.value&&(hostMode||f.visibility!=='master'));
+  const portrait=token.image?null:(c.fields||[]).find(f=>f.type==='portrait'&&f.value&&(hostMode||f.visibility!=='master'));
   if(portrait){const img=document.createElement('img');img.src=portrait.value;img.alt='';img.draggable=false;img.className='token-portrait';el.prepend(img)}
   const field=(c.fields||[]).find(f=>f.id===token.resourceFieldId&&f.type==='resource'&&(hostMode||f.visibility!=='master'));
   if(field){try{const [value,max]=JSON.parse(field.value);if(Number.isFinite(value)&&Number.isFinite(max)&&max>0){const bar=document.createElement('span');bar.className='token-resource';bar.setAttribute('role','meter');bar.setAttribute('aria-label',field.name);bar.setAttribute('aria-valuenow',value);bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',max);bar.title=field.name+': '+value+'/'+max;const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,value/max*100))+'%';bar.append(fill);el.append(bar)}}catch{}}
