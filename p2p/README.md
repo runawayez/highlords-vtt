@@ -1,3 +1,5 @@
+> **Documentação atual:** veja [docs/README.md](../docs/README.md) e [docs/ARQUITETURA.md](../docs/ARQUITETURA.md). Este arquivo guarda notas técnicas históricas do cliente; o protótipo Node mencionado abaixo foi removido na 1.2.
+
 # Highlords VTT — Frontend P2P
 
 Aplicação publicada: `p2p/index.html` · https://highlords-vtt.vercel.app
@@ -73,7 +75,7 @@ Os blocos estruturados usam strings JSON no esquema existente e mantêm importa�
 
 ## Versão 1.1
 
-Veja [RELEASE_1.1.md](../RELEASE_1.1.md) para interação do mapa, vínculo de fichas, dimensões por cena, biblioteca e recuperação de rascunhos. O módulo `assets/release11.js` integra os novos controles e a persistência de rascunhos; `sheets.js` e a autoridade principal continuam responsáveis pelas permissões e versões dos campos.
+Veja [docs/releases/1.1.md](../docs/releases/1.1.md) para interação do mapa, vínculo de fichas, dimensões por cena, biblioteca e recuperação de rascunhos. O módulo `assets/release11.js` integra os novos controles e a persistência de rascunhos; `sheets.js` e a autoridade principal continuam responsáveis pelas permissões e versões dos campos.
 
 
 ## Apresentação do terminal

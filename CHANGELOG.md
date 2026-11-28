@@ -1,0 +1,25 @@
+# Changelog
+
+Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Notas completas em [docs/releases](docs/releases).
+
+## [1.2.0] — 2026-11-28
+
+### Adicionado
+- Motor de dados universal, rolagem secreta, bandeja de dados e comandos `/r`, `/gr`, `/ajuda`.
+- Modelos de ficha por sistema, campo *Rolagem*, fórmulas, visão ampla, impressão, exportar/importar e excluir ficha.
+- Cor, imagem e condições de token; apontar no mapa.
+- Nova página inicial com navbar, seções explicativas e FAQ.
+- Licença MIT, guias, arquitetura, formato de arquivo, `CONTRIBUTING`, `SECURITY`, modelos de issue/PR.
+
+### Alterado
+- PeerJS passa a ser servido pelo próprio site. Limite de campos por ficha: 40 → 80.
+- CI único com `npm ci`; scripts `npm start/check/test/test:e2e`.
+
+### Removido
+- Protótipo legado em Node (`server.js`, `public/`).
+
+## [1.1.0] — 2026-10
+Biblioteca de campanhas, rascunhos persistentes, dimensões por cena, preparação e combate. Veja [1.1](docs/releases/1.1.md).
+
+## [1.0.0] — 2026-10-21
+Lançamento do núcleo P2P. Veja [1.0](docs/releases/1.0.md).
