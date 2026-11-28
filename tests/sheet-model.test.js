@@ -57,7 +57,8 @@ test('valor de campo "roll" respeita o limite e tipos antigos continuam válidos
 });
 
 test('há modelos para vários sistemas e todos constroem fichas válidas', () => {
-  assert.ok(S.MODELOS.length >= 8);
+  assert.ok(S.MODELOS.length >= 17);
+  for (const id of ['cyberpunk-red', 'pathfinder2e', 'savage-worlds', 'shadowrun', 'blades', 'pbta', 'year-zero', 'gurps']) assert.ok(S.modelo(id), 'falta o modelo ' + id);
   const ids = new Set();
   for (const m of S.MODELOS) {
     assert.ok(!ids.has(m.id), 'id duplicado: ' + m.id);

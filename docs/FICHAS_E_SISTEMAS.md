@@ -50,6 +50,14 @@ Ao rolar, o chat mostra `Personagem · Campo · expressão → resultado`. Vanta
 | Tormenta20 | atributos, PV/PM, 29 perícias, ataques |
 | Ordem Paranormal | atributos em dados, 28 perícias com `{atributo:pool}`, PV/SAN/PE |
 | Call of Cthulhu 7ª | características e perícias percentuais com ½ e ⅕, sanidade e sorte |
+| Cyberpunk RED | 10 estatísticas, ~50 perícias ligadas à estatística (`1d10!+perícia+estatística`), PV, humanidade, armadura, cyberware |
+| Pathfinder 2ª edição | modificadores, CA, PV, testes, Percepção, 16 perícias com bônus total |
+| Savage Worlds | atributos e perícias como tipo de dado (`1d{valor}!`), dado selvagem, ferimentos, bênçãos |
+| Shadowrun | atributos, perícias com reserva `[perícia+atributo]d6>=5`, dano físico e atordoante |
+| Blades in the Dark | 12 ações (`{valor}d6kh1`), estresse, trauma, dano |
+| Powered by the Apocalypse | estatísticas `2d6+valor`, ferimentos, experiência, movimentos |
+| Year Zero (Alien e afins) | 4 atributos, 12 perícias com `[perícia+atributo]d6>=6`, estresse e saúde |
+| GURPS | ST/DX/IQ/HT, secundárias, `3d6` para comparar com o nível |
 | Fate | abordagens, `4dF`, estresse, consequências, destino |
 | Reserva de d10 (Mundo das Trevas) | atributos, habilidades e reservas `…d10>=6` editáveis |
 | OSR clássico | seis atributos, CA, jogadas de proteção |
