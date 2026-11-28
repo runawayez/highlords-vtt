@@ -42,6 +42,7 @@
     const ligar = alvo.getAttribute('aria-pressed') !== 'true';
     alvo.setAttribute('aria-pressed', String(ligar));
     outro.setAttribute('aria-pressed', 'false');
+    document.dispatchEvent(new Event('hl-dice-mode'));
   }
   // 1d20 / d20 isolado vira 2d20kh1 (vantagem) ou 2d20kl1 (desvantagem).
   const D20_ISOLADO = /(^|[+\-*/(]\s*)1?d20(?![0-9a-zA-Z%!])/i;
@@ -66,7 +67,8 @@
       if (erro instanceof HLDice.ErroDados) { announce(erro.message); return false; }
       throw erro;
     }
-    dispatch('roll', { expr: final, secret: !!(o.secreta || el('diceSecret').checked) });
+    const rotulo = typeof o.rotulo === 'string' ? o.rotulo.trim().slice(0, 60) : '';
+    dispatch('roll', { expr: final, secret: !!(o.secreta || el('diceSecret').checked), ...(rotulo ? { label: rotulo } : {}) });
     lembrar(final);
     return true;
   }
@@ -95,6 +97,15 @@
     }
     campo.value = '';
   }
+
+  // Usado pelas fichas: rolar uma perícia respeita vantagem/desvantagem e rolagem secreta.
+  window.HLDiceUI = {
+    enviarRolagem,
+    modoVantagem,
+    alternarVantagem,
+    secreta: () => el('diceSecret').checked,
+    definirSecreta: (valor) => { el('diceSecret').checked = !!valor; },
+  };
 
   addEventListener('DOMContentLoaded', () => {
     carregarRecentes();

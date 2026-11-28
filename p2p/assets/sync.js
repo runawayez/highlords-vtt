@@ -1,8 +1,8 @@
 /* Deltas operate exclusively on the already-authorized recipient projection. */
 const SYNC_FIELDS = new Set(['schema','campaignId','boardWidth','boardHeight','title','updated','gridSize','gridKind','gridVisible','gridOriginX','gridOriginY','gridOpacity','gridSnap','layerVisibility','layerPolicy','activeSceneId','scenes','map','drawings','fog','chat','participants','characters','tabletop']);
 
-const CHARACTER_SYNC_KEYS=new Set(['name','owner','text','textVersion']);
-const FIELD_SYNC_KEYS=new Set(['name','type','value','version','format','section','visibility','editableByOwner']);
+const CHARACTER_SYNC_KEYS=new Set(['name','owner','text','textVersion','system']);
+const FIELD_SYNC_KEYS=new Set(['name','type','value','version','format','section','visibility','editableByOwner','display','roll']);
 function entityDelta(previous,next,characters=false){
  const old=new Map(previous.map(x=>[x.id,x])),current=new Set(next.map(x=>x.id)),put=[],patch=[];
  for(const value of next){const before=old.get(value.id);if(!before){put.push(structuredClone(value));continue}
@@ -13,7 +13,7 @@ function entityDelta(previous,next,characters=false){
  return {put,patch,drop:previous.filter(x=>!current.has(x.id)).map(x=>x.id),order:next.map(x=>x.id)};
 }
 function mergeEntities(previous,delta,characters=false){
- const limit=characters?50:40,allowed=characters?CHARACTER_SYNC_KEYS:FIELD_SYNC_KEYS;
+ const limit=characters?50:80,allowed=characters?CHARACTER_SYNC_KEYS:FIELD_SYNC_KEYS;
  if(!delta||!['put','patch','drop','order'].every(k=>Array.isArray(delta[k])&&delta[k].length<=limit)||new Set(delta.order).size!==delta.order.length||!delta.order.every(id=>typeof id==='string'))return null;
  const values=new Map(previous.map(x=>[x.id,structuredClone(x)]));
  for(const id of delta.drop)if(typeof id!=='string'||!values.delete(id))return null;
