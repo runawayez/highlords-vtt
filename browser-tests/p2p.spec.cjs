@@ -8,7 +8,7 @@ let server;
 test.beforeAll(async()=>{server=http.createServer((req,res)=>{const file=path.join(process.cwd(),'p2p',req.url.startsWith('/assets/')?req.url.slice(1):'index.html');if(!file.startsWith(path.join(process.cwd(),'p2p'))){res.writeHead(403);return res.end()}fs.readFile(file,(err,data)=>{res.setHeader('Content-Type',file.endsWith('.ttf')?'font/ttf':file.endsWith('.woff')?'font/woff':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(err?'missing':data)})}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r))});
 test.afterAll(async()=>{await new Promise(r=>server.close(r))});
 const url=()=>`http://127.0.0.1:${server.address().port}/`;
-async function mockPeer(page){await page.route('https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:`
+async function mockPeer(page){await page.route('**/assets/vendor/peerjs.min.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:`
 class Peer {
  constructor(id){this.id=id||'mock-guest';this.destroyed=false;this.disconnected=false;this.open=true;this.handlers={};setTimeout(()=>this.emit('open',this.id),10)}
  on(event,cb){(this.handlers[event]||=[]).push(cb)}

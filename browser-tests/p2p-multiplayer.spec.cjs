@@ -33,7 +33,7 @@ test('dois navegadores isolados autenticam e sincronizam ficha e chat',async({br
    return false;
   });
   const mock=fs.readFileSync(path.join(process.cwd(),'browser-tests/mock-p2p.js'),'utf8');
-  await page.route('https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:mock}));
+  await page.route('**/assets/vendor/peerjs.min.js',route=>route.fulfill({status:200,contentType:'application/javascript',body:mock}));
  }
  try{
   await wire(host);await wire(player);

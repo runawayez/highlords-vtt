@@ -1,9 +1,7 @@
 node_modules/
-data/rooms/
-data/uploads/
 .env
 .DS_Store
 
-# Local browser diagnostics
+# Diagnósticos locais do navegador
 test-results/
 playwright-report/

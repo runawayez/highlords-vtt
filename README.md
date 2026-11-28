@@ -105,32 +105,14 @@ O projeto inclui testes automatizados de sincronização multiplayer simulada, p
 
 ## Desenvolvimento
 
-A aplicação publicada é o frontend da pasta `p2p/`. Para executá-la localmente, sirva essa pasta por HTTP e abra o endereço local em um navegador compatível.
-
-Exemplo com Python 3:
-
 ```bash
 git clone https://github.com/runawayez/highlords-vtt.git
-cd highlords-vtt/p2p
-python -m http.server 8000
+cd highlords-vtt
+npm ci
+npm start        # http://localhost:8000
 ```
 
-Acesse **http://localhost:8000**. Para conexão entre dispositivos, são necessários rede e condições compatíveis com WebRTC, além do serviço externo de sinalização.
-
-### Testes
-
-Requisitos para testes automatizados: **Node.js 20+** e dependências do Playwright.
-
-```bash
-npm install --no-save --package-lock=false @playwright/test
-npx playwright install chromium
-node --test tests/turn-config.test.js
-npx playwright test --project=chromium
-```
-
-O fluxo automatizado está em [`.github/workflows/p2p-browser.yml`](.github/workflows/p2p-browser.yml). O comando `npm test` executa os testes Node do **protótipo legado**, não substituindo os testes da aplicação P2P publicada.
-
-> **Atenção ao repositório:** `server.js` e `public/` são componentes legados. A Vercel publica `p2p/` conforme `vercel.json`.
+Testes: `npm run check` (sintaxe), `npm test` (unitários) e `npm run test:e2e` (navegador; rode `npx playwright install chromium` uma vez). Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 
@@ -150,7 +132,7 @@ Problemas de uso, sugestões e relatos de bugs podem ser registrados nas [issues
 
 ## Licença
 
-Consulte o arquivo de licença disponível no repositório para verificar os termos aplicáveis ao código. O compromisso de **uso gratuito do Highlords VTT** não substitui os termos da licença de software.
+Código sob a [licença MIT](LICENSE): use, copie, modifique e distribua livremente. O PeerJS incluído em `p2p/assets/vendor/` mantém a própria licença MIT, e as fontes em `p2p/assets/fonts/` a licença OFL.
 
 ---
 
