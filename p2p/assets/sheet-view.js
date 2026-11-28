@@ -63,9 +63,18 @@
     const arquivo = criar('input', undefined, 'sr-only', { type: 'file', accept: '.json,application/json', id: 'sheetImport', 'aria-label': 'Importar ficha de um arquivo' });
     arquivo.onchange = () => importarFicha(arquivo);
     importar.append(arquivo);
+    const acoes = criar('span', undefined, 'sheet-actions', { id: 'sheetActions', role: 'group', 'aria-label': 'Ações da ficha em foco' });
+    acoes.append(
+      botao('Renomear', () => { const c = fichaEmFoco(); const nome = c && prompt('Nome do personagem', c.name); if (nome) dispatch('character:rename', { id: c.id, name: nome }); }, { id: 'sheetRename', title: 'Renomear a ficha em foco' }),
+      botao('Duplicar', () => { const c = fichaEmFoco(); if (c) dispatch('character:duplicate', { id: c.id }); }, { id: 'sheetDuplicate', title: 'Criar uma cópia sem dono, útil como modelo' }),
+      botao('Exportar', () => { const c = fichaEmFoco(); if (c) window.exportSheetFile(c.id); }, { id: 'sheetExport', title: 'Baixar a ficha em foco como arquivo' }),
+      botao('Zerar valores', () => { const c = fichaEmFoco(); if (c && confirm('Zerar os valores de ' + c.name + '? A estrutura e a descrição ficam; recursos voltam ao máximo.')) dispatch('character:reset', { id: c.id }); }, { id: 'sheetReset', title: 'Limpa os valores dos campos e mantém a estrutura' }),
+      botao('Excluir', () => excluirFicha(), { id: 'sheetDelete', class: 'danger', title: 'Excluir a ficha em foco (dá para desfazer por alguns segundos)' }),
+    );
+    const desfazer = criar('p', '', 'sheet-undo', { id: 'sheetUndo', role: 'status', hidden: '' });
     const fechar = botao('Fechar', () => alternarAmpla(false), { id: 'sheetClose', title: 'Voltar ao mapa' });
     const ultima = criar('p', '', 'sheet-last-roll', { id: 'sheetLastRoll', 'aria-live': 'polite' });
-    barra.append(ampliar, seletor, editar, imprimir, vantagem, desvantagem, secreta, importar, fechar, ultima);
+    barra.append(ampliar, seletor, editar, imprimir, vantagem, desvantagem, secreta, importar, acoes, fechar, desfazer, ultima);
     el('sheetsPanel').insertBefore(barra, el('characters'));
     document.addEventListener('hl-dice-mode', sincronizarDados);
     el('diceSecret').addEventListener('change', sincronizarDados);
@@ -88,6 +97,29 @@
     el('sheetLastRoll').textContent = ultima ? ultima.name + ': ' + ultima.text : 'As rolagens da ficha aparecem aqui e no chat.';
   }
 
+  // ── Ações sobre a ficha em foco (só o mestre) ──
+  let temporizadorDesfazer = 0;
+  function fichaEmFoco() {
+    return hostMode ? state.characters.find((c) => c.id === focoId) || null : null;
+  }
+  function excluirFicha() {
+    const c = fichaEmFoco();
+    if (!c || !confirm('Excluir a ficha ' + c.name + '? Tokens ligados a ela perdem o vínculo.')) return;
+    const copia = HLSheet.exportarFicha(c);
+    dispatch('character:remove', { id: c.id });
+    const aviso = el('sheetUndo');
+    clearTimeout(temporizadorDesfazer);
+    aviso.replaceChildren(document.createTextNode('Ficha "' + c.name + '" excluída. '));
+    aviso.append(botao('Desfazer', () => {
+      clearTimeout(temporizadorDesfazer);
+      aviso.hidden = true;
+      dispatch('character:import', { sheet: copia });
+      announce('Ficha "' + c.name + '" restaurada (sem dono e sem vínculo com tokens).');
+    }, { id: 'sheetUndoButton' }));
+    aviso.hidden = false;
+    temporizadorDesfazer = setTimeout(() => { aviso.hidden = true; }, 15000);
+  }
+
   // ── Foco e visão ampla ──
   function aplicarFoco() {
     const cartoes = [...document.querySelectorAll('#characters .char')];
@@ -107,6 +139,7 @@
     seletor.value = focoId;
     seletor.hidden = seletor.options.length < 2;
     el('sheetImportLabel').hidden = !hostMode;
+    el('sheetActions').hidden = !hostMode || !cartoes.length;
     barra.classList.toggle('is-host', hostMode);
     if (!hostMode) el('sheetsPanel').classList.remove('sheet-editing');
     if (ampla && !cartoes.length) alternarAmpla(false);

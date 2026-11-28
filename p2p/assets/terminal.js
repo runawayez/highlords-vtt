@@ -21,7 +21,7 @@ addEventListener('DOMContentLoaded', () => {
   const gameButton=document.createElement('button');gameButton.type='button';gameButton.id='scanlinesGame';gameButton.className='crt-toggle';gameButton.setAttribute('aria-label','Efeito de tela CRT');
   document.querySelector('.session-actions').append(gameButton);
   const buttons=[document.getElementById('scanlinesHome'),gameButton];
-  let enabled=true;try{enabled=localStorage.getItem('hl-scanlines')!=='off'}catch{}
+  let enabled=false;try{enabled=localStorage.getItem('hl-scanlines')==='on'}catch{}
   function renderEffect(){
     document.body.classList.toggle('scanlines',enabled);
     for(const button of buttons){button.innerHTML=icon;button.setAttribute('aria-pressed',String(enabled));button.title=enabled?'Desativar efeito de tela CRT':'Ativar efeito de tela CRT'}
