@@ -1,0 +1,18 @@
+/* Bandeja de dados e rolagens no chat — mesma paleta preto/vermelho do terminal. */
+#history p.chat-roll{color:#fff;border-left:2px solid #ed1742;padding-left:10px;background:linear-gradient(90deg,#ed174214,transparent 60%)}
+#history p.chat-secret{border-left-color:#8c8c99;background:linear-gradient(90deg,#ffffff0d,transparent 60%)}
+#history .chat-tag{display:inline-block;margin-right:7px;padding:1px 6px;font:600 9px var(--font-mono);letter-spacing:.6px;text-transform:uppercase;color:#d8d8e2;border:1px solid #5a5a66;vertical-align:1px}
+.dice-tray{display:flex;flex-wrap:nowrap;gap:4px;margin:6px 0;overflow-x:auto;scrollbar-width:thin}
+.dice-tray button{flex:1 0 auto;min-width:34px;min-height:30px;padding:4px 6px;font:600 11px var(--font-mono);letter-spacing:.3px}
+.dice-tray button:hover{border-color:#ed1742;color:#fff}
+.dice-options{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 0}
+.dice-options button{min-height:28px;padding:3px 8px;font-size:10px}
+.dice-options button[aria-pressed=true]{background:#ed1742;border-color:#ff4568;color:#fff}
+.dice-options #diceHelp{margin-left:auto;min-width:28px}
+.dice-secret{display:inline-flex;align-items:center;gap:5px;font:10px var(--font-mono);color:#c9c9d4;cursor:pointer}
+.dice-secret input{width:auto;margin:0}
+.dice-help{margin:6px 0 0;padding:8px;font:10px/1.7 var(--font-mono);color:#c9c9d4;background:#060609;border:1px solid #303036;white-space:pre-wrap}
+.dice-help[hidden]{display:none}
+.dice-recent{display:flex;flex-wrap:nowrap;gap:4px;margin:6px 0 0;overflow-x:auto;scrollbar-width:thin}
+.dice-recent:empty{display:none}
+.dice-recent button{flex:0 0 auto;min-height:24px;padding:2px 8px;font:10px var(--font-mono);color:#b8b8c4;background:#09090d;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

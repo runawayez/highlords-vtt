@@ -62,9 +62,9 @@ function applyTableAction(action,p,id){
   [entries[i],entries[j]]=[entries[j],entries[i]];scene.combat.index=Math.max(0,entries.findIndex(e=>e.id===current));break;
  }
  case 'table:combat:roll':{
-  const match=/^(\d{1,2})d(4|6|8|10|12|20|100)([+-]\d{1,3})?$/i.exec(String(p.expression||'').replace(/\s/g,''));if(!match||+match[1]<1||+match[1]>30)return false;
-  scene.combat.expression=match[0];
-  const entries=scene.combat.entries;for(const e of entries){e.value=Number(match[3]||0);for(let i=0;i<+match[1];i++)e.value+=crypto.getRandomValues(new Uint32Array(1))[0]%Number(match[2])+1}
+  const first=HLDice.rolar(String(p.expression||'').slice(0,160));if(!first.ok||first.expressao.length>30)return false;
+  scene.combat.expression=first.expressao;
+  const entries=scene.combat.entries;for(const e of entries){const r=HLDice.rolar(first.expressao);if(!r.ok||Math.abs(r.total)>100000)return false;e.value=r.total}
   entries.sort((a,b)=>b.value-a.value);scene.combat.index=0;scene.combat.round=0;scene.combat.active=false;break;
  }
  case 'table:combat:start':if(!scene.combat.entries.length)return false;scene.combat.active=true;scene.combat.round=1;scene.combat.index=0;break;
