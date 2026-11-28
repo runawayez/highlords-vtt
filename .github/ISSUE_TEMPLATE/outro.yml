@@ -1,0 +1,11 @@
+name: Outro assunto
+description: Dúvida, comentário ou qualquer coisa que não seja bug nem ideia
+labels: [question]
+body:
+  - type: textarea
+    id: assunto
+    attributes:
+      label: Conte o que você precisa
+      description: Não inclua dados pessoais nem links de convite de mesas em andamento.
+    validations:
+      required: true
