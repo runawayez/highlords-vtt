@@ -4,7 +4,7 @@ A identidade aprovada usa um terminal em preto e vermelho, cantos angulares, bor
 
 A home concentra a entrada em um terminal com abas Jogador e Mestre. Jogador é a opção inicial; a aba Mestre reúne criação, importação real de `.highlords` e recuperação das campanhas locais. Alternar as abas conserva os campos e admite navegação por setas, Home e End. Os dois botões principais usam o mesmo preenchimento vermelho. Um guia recolhível explica os primeiros passos sem deslocar o formulário inicial. O compromisso de gratuidade permanece no rodapé.
 
-O efeito CRT de scanlines permanece ativado inicialmente, conforme aprovação do projeto. O botão com ícone de tela permite desativá-lo tanto na home como na mesa. A preferência é compartilhada entre as duas áreas e mantida neste navegador. A sobreposição é estática e não captura cliques ou gestos. Estados, foco e nomes acessíveis continuam nos elementos reais.
+O efeito CRT de scanlines vem **desativado** por padrão (cansa a vista) e pode ser ligado pelo botão com ícone de tela; a escolha fica salva no navegador. O botão com ícone de tela permite desativá-lo tanto na home como na mesa. A preferência é compartilhada entre as duas áreas e mantida neste navegador. A sobreposição é estática e não captura cliques ou gestos. Estados, foco e nomes acessíveis continuam nos elementos reais.
 
 As fontes variáveis e suas licenças OFL estão hospedadas em `p2p/assets/fonts/`, sem solicitação a um serviço de fontes. A apresentação não depende de Tailwind, bibliotecas de ícones ou fontes por CDN. A dependência PeerJS preexistente continua separada. A fonte Editorial e a ilustração de atlas das revisões anteriores permanecem como arquivos históricos, sem uso na apresentação atual.
 

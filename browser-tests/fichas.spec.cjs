@@ -189,3 +189,44 @@ test('todos os modelos criam fichas válidas que sobrevivem à validação da ca
     expect(resultado.valido).toBe(true);
   } finally { await mesa.fechar(); }
 });
+
+test('barra da ficha: renomear, duplicar, zerar, excluir e desfazer a exclusão', async ({ browser }) => {
+  const mesa = await criarMesa(browser, []);
+  try {
+    const { host } = mesa;
+    await criarFicha(host, 'Lyra', 'dnd5e');
+    await expect(host.locator('#sheetActions')).toBeVisible();
+    await host.getByLabel('Força', { exact: true }).fill('16');
+    await host.locator('.char').first().getByRole('button', { name: 'Salvar ficha' }).click();
+    await expect.poll(() => host.evaluate(() => state.characters[0].fields.find((f) => f.name === 'Força').value)).toBe('16');
+    // zerar valores mantém a estrutura
+    host.once('dialog', (d) => d.accept());
+    await host.locator('#sheetReset').click();
+    await expect.poll(() => host.evaluate(() => state.characters[0].fields.find((f) => f.name === 'Força').value)).toBe('');
+    expect(await host.evaluate(() => state.characters[0].fields.length)).toBeGreaterThan(5);
+    // duplicar
+    await host.locator('#sheetDuplicate').click();
+    await expect.poll(() => host.evaluate(() => state.characters.length)).toBe(2);
+    // excluir a ficha em foco e desfazer
+    host.once('dialog', (d) => d.accept());
+    await host.locator('#sheetDelete').click();
+    await expect.poll(() => host.evaluate(() => state.characters.length)).toBe(1);
+    await expect(host.locator('#sheetUndo')).toBeVisible();
+    await host.locator('#sheetUndoButton').click();
+    await expect.poll(() => host.evaluate(() => state.characters.length)).toBe(2);
+    await expect(host.locator('#sheetUndo')).toBeHidden();
+  } finally { await mesa.fechar(); }
+});
+
+test('jogador não vê as ações de excluir da barra da ficha', async ({ browser }) => {
+  const mesa = await criarMesa(browser, ['Ana']);
+  try {
+    const { host, jogadores } = mesa;
+    await criarFicha(host, 'Lyra', 'basica');
+    await host.locator('.char > select:first-of-type').selectOption({ label: 'Ana' });
+    const ana = jogadores[0];
+    await ana.locator('#tabSheets').click();
+    await expect(ana.locator('.char')).toHaveCount(1);
+    await expect(ana.locator('#sheetActions')).toBeHidden();
+  } finally { await mesa.fechar(); }
+});

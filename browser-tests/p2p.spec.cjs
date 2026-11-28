@@ -691,12 +691,13 @@ test('terminal alterna papéis por teclado sem perder os campos',async({page})=>
  await page.keyboard.press('End');await expect(page.locator('#campaignName')).toHaveValue('Valdren');
 });
 
-test('efeito CRT sincroniza entre home e mesa e conserva preferência',async({page})=>{
- await mockPeer(page);await page.goto(url());await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','true');
- await page.locator('#scanlinesHome').click();await expect(page.locator('body')).not.toHaveClass(/scanlines/);
- await createHost(page);await expect(page.locator('#scanlinesGame')).toHaveAttribute('aria-pressed','false');
- await page.locator('#scanlinesGame').click();await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','true');
- await page.locator('#scanlinesGame').click();await page.reload();await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','false');
+test('efeito CRT começa desativado, sincroniza entre home e mesa e conserva preferência',async({page})=>{
+ await mockPeer(page);await page.goto(url());await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('body')).not.toHaveClass(/scanlines/);
+ await page.locator('#scanlinesHome').click();await expect(page.locator('body')).toHaveClass(/scanlines/);
+ await createHost(page);await expect(page.locator('#scanlinesGame')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#scanlinesGame').click();await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','false');
+ await page.locator('#scanlinesGame').click();await page.reload();await expect(page.locator('#scanlinesHome')).toHaveAttribute('aria-pressed','true');
 });
 
 test('terminal cabe no desktop e permite rolagem natural em telas curtas',async({page})=>{

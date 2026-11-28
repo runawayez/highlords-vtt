@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Notas completas em [docs/releases](docs/releases).
 
+## [Não lançado]
+
+- O efeito CRT (scanlines) agora vem **desativado** por padrão; a escolha continua salva no navegador.
+- Barra da ficha ganha ações do mestre sobre a ficha em foco: renomear, duplicar, exportar, **zerar valores**, **excluir** e **desfazer a exclusão** (15 s).
+- Fluxograma "Como funciona" redesenhado: rótulo legível e caixa do mestre mais larga.
+
 ## [1.2.0] — 2026-11-28
 
 ### Adicionado

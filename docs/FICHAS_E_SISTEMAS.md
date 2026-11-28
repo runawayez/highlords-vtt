@@ -89,3 +89,7 @@ Os modelos contêm apenas nomes de campos e fórmulas; nenhum texto de livro de 
 - `p2p/assets/sheet-templates.js`: dados dos modelos.
 - `p2p/assets/sheets.js`: editor, rascunhos e conflitos por campo. `sheet-view.js`: visão ampla, impressão e importação.
 - Ações do host: `character:add` (com `template`), `character:import`, `character:remove`, `character:field:*`.
+
+## Ações sobre a ficha em foco (mestre)
+
+Na barra da aba **Fichas** o mestre pode **renomear**, **duplicar**, **exportar**, **zerar valores** (mantém a estrutura e a descrição; recursos voltam ao máximo) e **excluir**. Depois de excluir, o botão **Desfazer** aparece por 15 segundos e restaura a ficha (sem dono e sem vínculo com tokens). Jogadores não veem essas ações.

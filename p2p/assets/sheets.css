@@ -100,3 +100,6 @@
   body.sheet-printing .resource-meter>span{background:#555!important}
   body.sheet-printing textarea{height:auto!important;min-height:60px}
 }
+
+.sheet-toolbar .sheet-actions{display:inline-flex;flex-wrap:wrap;gap:6px;padding-left:8px;border-left:1px solid #303036}.sheet-toolbar .sheet-actions[hidden]{display:none}.sheet-toolbar button.danger{border-color:#7b1b2d;color:#ff8ca3}.sheet-toolbar button.danger:hover{background:#3a0c15;border-color:#ed1742;color:#fff}.sheet-toolbar .sheet-undo{flex-basis:100%;margin:2px 0 0;font:11px var(--font-mono);color:#ffd1da}.sheet-toolbar .sheet-undo[hidden]{display:none}
+@media print{.sheet-toolbar{display:none!important}}

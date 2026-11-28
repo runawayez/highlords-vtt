@@ -48,7 +48,7 @@ html{scroll-behavior:smooth;scroll-padding-top:74px}
 .steps strong{display:block;margin-bottom:6px;font:600 12px var(--font-mono);color:#f1f1f6}
 .steps p{margin:0;font:11px/1.8 var(--font-mono);color:#b4b4c0}
 .p2p-figure{margin:0;padding:18px;background:#07070a;border:1px solid #2b2b33}
-.p2p-figure svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.p2p-figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
 .p2p-figure figcaption{margin-top:10px;text-align:center;font:11px/1.8 var(--font-mono);color:#a6a6b2}
 
 .feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:6px 0 0}
@@ -108,3 +108,5 @@ html{scroll-behavior:smooth;scroll-padding-top:74px}
   .dice-table [role=row]{grid-template-columns:110px 1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{transition:none}}
+
+.p2p-svg-text text{font-family:var(--font-mono);font-weight:500;letter-spacing:0;stroke:none}.p2p-svg-text text[font-weight="700"]{font-family:var(--font-display);font-weight:700;letter-spacing:1px}
