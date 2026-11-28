@@ -41,41 +41,62 @@
   }
 
   // ── Barra de ferramentas da ficha ──
+  function grupo(titulo, ...filhos) {
+    const g = criar('div', undefined, 'sheet-group-tools', { role: 'group', 'aria-label': titulo });
+    g.append(criar('span', titulo, 'sheet-tools-title'), ...filhos);
+    return g;
+  }
   function montarBarra() {
     if (barra) return barra;
+    const painel = el('sheetsPanel');
+    // criação e importação ficam recolhidas: o que importa na tela é a ficha escolhida
+    const criacao = el('charName').parentElement;
+    const novaFicha = criar('details', undefined, 'sheet-new', { id: 'sheetNew' });
+    novaFicha.append(criar('summary', '＋ Nova ficha ou importar'), criacao);
+    const importar = criar('label', '↥ Importar ficha de arquivo', 'sheet-import', { id: 'sheetImportLabel' });
+    const arquivo = criar('input', undefined, 'sr-only', { type: 'file', accept: '.json,application/json', id: 'sheetImport', 'aria-label': 'Importar ficha de um arquivo' });
+    arquivo.onchange = () => importarFicha(arquivo);
+    importar.append(arquivo);
+    novaFicha.append(importar);
+    painel.insertBefore(novaFicha, el('characters'));
+
+    const lista = criar('div', undefined, 'sheet-list', { id: 'sheetList', role: 'group', 'aria-label': 'Fichas da mesa. Escolha uma para ver' });
+    const vazio = criar('p', 'Nenhuma ficha ainda. Abra "Nova ficha" para criar a primeira.', 'empty-state', { id: 'sheetEmpty' });
+    painel.insertBefore(lista, el('characters'));
+    painel.insertBefore(vazio, el('characters'));
+
     barra = criar('div', undefined, 'sheet-toolbar', { id: 'sheetToolbar', role: 'toolbar', 'aria-label': 'Ferramentas da ficha' });
     const ampliar = botao('⤢ Ampliar', () => alternarAmpla(), { id: 'sheetWide', 'aria-pressed': 'false', title: 'Abrir a ficha em tela ampla (Esc fecha)' });
-    const seletor = criar('select', undefined, '', { id: 'sheetPicker', 'aria-label': 'Ficha em foco' });
-    seletor.onchange = () => { focoId = seletor.value; aplicarFoco(); };
     const editar = botao('✎ Editar estrutura', () => {
-      const ligado = !el('sheetsPanel').classList.contains('sheet-editing');
-      el('sheetsPanel').classList.toggle('sheet-editing', ligado);
+      const ligado = !painel.classList.contains('sheet-editing');
+      painel.classList.toggle('sheet-editing', ligado);
       editar.setAttribute('aria-pressed', String(ligado));
     }, { id: 'sheetEdit', 'aria-pressed': 'false', title: 'Mostrar as configurações de cada campo (renomear, mover, excluir, fórmulas)' });
-    const imprimir = botao('Imprimir', imprimirFicha, { id: 'sheetPrint', title: 'Imprimir ou salvar a ficha em PDF' });
+    const imprimir = botao('🖨 Imprimir', imprimirFicha, { id: 'sheetPrint', title: 'Imprimir ou salvar em PDF a ficha que está na tela' });
+    const exportar = botao('Exportar', () => { const c = state.characters.find((x) => x.id === focoId); if (c) window.exportSheetFile(c.id); }, { id: 'sheetExport', title: 'Baixar a ficha em foco como arquivo' });
+    const fechar = botao('Fechar', () => alternarAmpla(false), { id: 'sheetClose', title: 'Voltar ao mapa' });
     const vantagem = botao('Vantagem', () => HLDiceUI.alternarVantagem('kh'), { id: 'sheetAdv', 'aria-pressed': 'false', title: 'Rolar 2d20 e manter o maior' });
     const desvantagem = botao('Desvantagem', () => HLDiceUI.alternarVantagem('kl'), { id: 'sheetDis', 'aria-pressed': 'false', title: 'Rolar 2d20 e manter o menor' });
     const secreta = criar('label', undefined, 'dice-secret');
     const caixa = criar('input', undefined, '', { type: 'checkbox', id: 'sheetSecret' });
     caixa.onchange = () => { HLDiceUI.definirSecreta(caixa.checked); el('diceSecret').dispatchEvent(new Event('change')); };
     secreta.append(caixa, document.createTextNode(' Secreta'));
-    const importar = criar('label', '↥ Importar ficha', 'sheet-import', { id: 'sheetImportLabel' });
-    const arquivo = criar('input', undefined, 'sr-only', { type: 'file', accept: '.json,application/json', id: 'sheetImport', 'aria-label': 'Importar ficha de um arquivo' });
-    arquivo.onchange = () => importarFicha(arquivo);
-    importar.append(arquivo);
-    const acoes = criar('span', undefined, 'sheet-actions', { id: 'sheetActions', role: 'group', 'aria-label': 'Ações da ficha em foco' });
+    const acoes = criar('span', undefined, 'sheet-actions', { id: 'sheetActions', role: 'group', 'aria-label': 'Ações do mestre sobre a ficha' });
     acoes.append(
       botao('Renomear', () => { const c = fichaEmFoco(); const nome = c && prompt('Nome do personagem', c.name); if (nome) dispatch('character:rename', { id: c.id, name: nome }); }, { id: 'sheetRename', title: 'Renomear a ficha em foco' }),
       botao('Duplicar', () => { const c = fichaEmFoco(); if (c) dispatch('character:duplicate', { id: c.id }); }, { id: 'sheetDuplicate', title: 'Criar uma cópia sem dono, útil como modelo' }),
-      botao('Exportar', () => { const c = fichaEmFoco(); if (c) window.exportSheetFile(c.id); }, { id: 'sheetExport', title: 'Baixar a ficha em foco como arquivo' }),
       botao('Zerar valores', () => { const c = fichaEmFoco(); if (c && confirm('Zerar os valores de ' + c.name + '? A estrutura e a descrição ficam; recursos voltam ao máximo.')) dispatch('character:reset', { id: c.id }); }, { id: 'sheetReset', title: 'Limpa os valores dos campos e mantém a estrutura' }),
       botao('Excluir', () => excluirFicha(), { id: 'sheetDelete', class: 'danger', title: 'Excluir a ficha em foco (dá para desfazer por alguns segundos)' }),
     );
     const desfazer = criar('p', '', 'sheet-undo', { id: 'sheetUndo', role: 'status', hidden: '' });
-    const fechar = botao('Fechar', () => alternarAmpla(false), { id: 'sheetClose', title: 'Voltar ao mapa' });
     const ultima = criar('p', '', 'sheet-last-roll', { id: 'sheetLastRoll', 'aria-live': 'polite' });
-    barra.append(ampliar, seletor, editar, imprimir, vantagem, desvantagem, secreta, importar, acoes, fechar, desfazer, ultima);
-    el('sheetsPanel').insertBefore(barra, el('characters'));
+    barra.append(
+      grupo('Ficha', ampliar, imprimir, exportar, editar, acoes, fechar),
+      grupo('Rolagens', vantagem, desvantagem, secreta),
+      ultima,
+    );
+    painel.insertBefore(desfazer, el('characters'));
+    painel.insertBefore(barra, el('characters'));
     document.addEventListener('hl-dice-mode', sincronizarDados);
     el('diceSecret').addEventListener('change', sincronizarDados);
     new MutationObserver(atualizarUltimaRolagem).observe(el('history'), { childList: true });
@@ -121,25 +142,33 @@
   }
 
   // ── Foco e visão ampla ──
+  let totalAnterior = null;
   function aplicarFoco() {
     const cartoes = [...document.querySelectorAll('#characters .char')];
     montarBarra();
+    // ficha recém-criada (ou restaurada) vira a ficha em foco e a área de criação recolhe
+    if (hostMode && totalAnterior !== null && cartoes.length > totalAnterior) {
+      focoId = cartoes[cartoes.length - 1].dataset.character;
+      el('sheetNew').open = false;
+    }
+    totalAnterior = cartoes.length;
     el('sheetsPanel').classList.toggle('sheet-has-characters', cartoes.length > 0);
     if (cartoes.length && !cartoes.some((c) => c.dataset.character === focoId)) focoId = cartoes[0].dataset.character;
     for (const c of cartoes) c.classList.toggle('focused', c.dataset.character === focoId);
-    const seletor = el('sheetPicker');
-    seletor.replaceChildren();
+    const lista = el('sheetList');
+    lista.replaceChildren();
     for (const c of state.characters) {
       if (!cartoes.some((x) => x.dataset.character === c.id)) continue;
-      const o = document.createElement('option');
-      o.value = c.id;
-      o.textContent = c.name;
-      seletor.append(o);
+      const chip = botao(c.name, () => { focoId = c.id; aplicarFoco(); }, { 'aria-pressed': String(c.id === focoId), 'data-sheet': c.id, title: c.system || 'Ficha livre' });
+      if (c.system) chip.append(criar('small', c.system));
+      lista.append(chip);
     }
-    seletor.value = focoId;
-    seletor.hidden = seletor.options.length < 2;
+    lista.hidden = !cartoes.length;
+    el('sheetEmpty').hidden = cartoes.length > 0;
+    if (!cartoes.length) el('sheetNew').open = true;
     el('sheetImportLabel').hidden = !hostMode;
     el('sheetActions').hidden = !hostMode || !cartoes.length;
+    el('sheetToolbar').hidden = !cartoes.length;
     barra.classList.toggle('is-host', hostMode);
     if (!hostMode) el('sheetsPanel').classList.remove('sheet-editing');
     if (ampla && !cartoes.length) alternarAmpla(false);

@@ -59,7 +59,7 @@ Os modelos contêm apenas nomes de campos e fórmulas; nenhum texto de livro de 
 
 ## Compartilhar fichas
 
-*Exportar ficha* gera um `.ficha.json` **sem IDs nem dono**. *Importar ficha* (mestre) valida o arquivo (tipos, tamanhos, retratos, fórmulas) e cria uma nova ficha. Vale como biblioteca pessoal de personagens e NPCs entre campanhas.
+*Exportar* gera um `.ficha.json` **sem IDs nem dono**. *Importar ficha* (mestre) valida o arquivo (tipos, tamanhos, retratos, fórmulas) e cria uma nova ficha. Vale como biblioteca pessoal de personagens e NPCs entre campanhas.
 
 ## Contribuindo com um modelo
 
@@ -92,4 +92,4 @@ Os modelos contêm apenas nomes de campos e fórmulas; nenhum texto de livro de 
 
 ## Ações sobre a ficha em foco (mestre)
 
-Na barra da aba **Fichas** o mestre pode **renomear**, **duplicar**, **exportar**, **zerar valores** (mantém a estrutura e a descrição; recursos voltam ao máximo) e **excluir**. Depois de excluir, o botão **Desfazer** aparece por 15 segundos e restaura a ficha (sem dono e sem vínculo com tokens). Jogadores não veem essas ações.
+Na aba **Fichas**: a lista de fichas no topo escolhe qual aparece (só uma por vez), e a barra logo abaixo, dividida em *Ficha* e *Rolagens*, age sobre ela. O mestre pode **renomear**, **duplicar**, **exportar**, **zerar valores** (mantém a estrutura e a descrição; recursos voltam ao máximo) e **excluir**. Depois de excluir, o botão **Desfazer** aparece por 15 segundos e restaura a ficha (sem dono e sem vínculo com tokens). Jogadores não veem essas ações.

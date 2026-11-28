@@ -602,12 +602,6 @@ function renderSheets(players) {
     const head = sheetElement("div", undefined, "sheet-title");
     head.append(sheetElement("strong", c.name));
     if (c.system) head.append(sheetElement("span", c.system, "system-tag"));
-    const wideButton = sheetButton("Ficha completa", () => {
-      if (typeof openSheetWide === "function") openSheetWide(c.id);
-    });
-    wideButton.className = "open-wide";
-    wideButton.title = "Abrir esta ficha em tela ampla";
-    head.append(wideButton);
     card.append(head);
     if (hostMode) {
       const selector = sheetElement("select");
@@ -625,23 +619,9 @@ function renderSheets(players) {
       selector.value = c.owner;
       selector.onchange = () =>
         dispatch("character:assign", { id: c.id, playerId: selector.value });
-      card.append(selector);
-      head.append(
-        sheetButton("Renomear", () => {
-          const name = prompt("Nome do personagem", c.name);
-          if (name) dispatch("character:rename", { id: c.id, name });
-        }),
-        sheetButton("Duplicar / usar como modelo", () =>
-          dispatch("character:duplicate", { id: c.id }),
-        ),
-        sheetButton("Exportar ficha", () => {
-          if (typeof exportSheetFile === "function") exportSheetFile(c.id);
-        }),
-        sheetButton("Excluir ficha", () => {
-          if (confirm("Excluir a ficha " + c.name + "? Tokens ligados a ela perdem o vínculo."))
-            dispatch("character:remove", { id: c.id });
-        }),
-      );
+      const ownerLabel = sheetElement("label", "Responsável por esta ficha", "owner-label");
+      ownerLabel.append(selector);
+      card.append(ownerLabel);
     }
     const text = bindSheetInput(sheetElement("textarea"), c);
     text.setAttribute("aria-label", "Descrição de " + c.name);

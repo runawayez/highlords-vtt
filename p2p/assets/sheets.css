@@ -69,7 +69,7 @@
 #layout[data-sheet-wide='1'] #sheetsPanel{padding:16px 22px 26px}
 #layout[data-sheet-wide='1'] .sheet-toolbar #sheetClose{display:inline-block}
 #layout[data-sheet-wide='1'] .sheet-sections{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start}
-#layout[data-sheet-wide='1'] #characters .char:not(.focused){display:none}
+#characters .char:not(.focused){display:none}
 #layout[data-sheet-wide='1'] #sheetsPanel>h3{margin-bottom:12px}
 #layout[data-sheet-wide='1'] .sheet-group:has(.field-wide){grid-column:span 2}
 @media (max-width:700px){
@@ -83,7 +83,7 @@
   body.sheet-printing{background:#fff!important;color:#000!important}
   body.sheet-printing::after{display:none!important}
   body.sheet-printing #home,body.sheet-printing #game>header,body.sheet-printing #board,body.sheet-printing .table-tabs,body.sheet-printing #panelWidth,body.sheet-printing #saveStatus,
-  body.sheet-printing .sheet-toolbar,body.sheet-printing .char-create,body.sheet-printing #sheetConnection,body.sheet-printing #chatPanel,body.sheet-printing #masterTools,
+  body.sheet-printing .sheet-toolbar,body.sheet-printing .sheet-new,body.sheet-printing .sheet-list,body.sheet-printing #sheetUndo,body.sheet-printing #sheetEmpty,body.sheet-printing .owner-label,body.sheet-printing .char-create,body.sheet-printing #sheetConnection,body.sheet-printing #chatPanel,body.sheet-printing #masterTools,
   body.sheet-printing #sheetsPanel>h3,body.sheet-printing .char:not(.focused),body.sheet-printing .block-settings,body.sheet-printing .block-builder,body.sheet-printing .save-field,
   body.sheet-printing .roll-btn,body.sheet-printing .field-status,body.sheet-printing .sheet-title button,body.sheet-printing .sheet-items button,body.sheet-printing .char>button,body.sheet-printing .char>select{display:none!important}
   body.sheet-printing,body.sheet-printing #game,body.sheet-printing #layout,body.sheet-printing #tableSidebar,body.sheet-printing #sheetsPanel{display:block!important;position:static!important;height:auto!important;overflow:visible!important;width:auto!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important}
@@ -103,3 +103,25 @@
 
 .sheet-toolbar .sheet-actions{display:inline-flex;flex-wrap:wrap;gap:6px;padding-left:8px;border-left:1px solid #303036}.sheet-toolbar .sheet-actions[hidden]{display:none}.sheet-toolbar button.danger{border-color:#7b1b2d;color:#ff8ca3}.sheet-toolbar button.danger:hover{background:#3a0c15;border-color:#ed1742;color:#fff}.sheet-toolbar .sheet-undo{flex-basis:100%;margin:2px 0 0;font:11px var(--font-mono);color:#ffd1da}.sheet-toolbar .sheet-undo[hidden]{display:none}
 @media print{.sheet-toolbar{display:none!important}}
+
+/* ── Organização da aba Fichas: lista → ferramentas → ficha ── */
+.sheet-new{margin:0 0 12px;border:1px solid #303036;background:#08080b}
+.sheet-new>summary{cursor:pointer;padding:9px 12px;font:600 11px var(--font-mono);color:#ffd1da}
+.sheet-new[open]>summary{border-bottom:1px solid #303036}
+.sheet-new .char-create{padding:10px 12px}
+.sheet-new .sheet-import{display:inline-flex;margin:0 12px 12px;padding:6px 10px;border:1px solid #36363f;background:#141419;font:600 10px var(--font-mono);cursor:pointer}
+.sheet-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sheet-list[hidden],#sheetEmpty[hidden]{display:none}
+.sheet-list button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;font:600 12px var(--font-mono);border:1px solid #3a3a44;background:#101014;color:#d4d4e0;cursor:pointer}
+.sheet-list button small{font:600 9px var(--font-mono);letter-spacing:.5px;text-transform:uppercase;color:#ff8ca3}
+.sheet-list button[aria-pressed=true]{border-color:#ed1742;background:#2a0812;color:#fff;box-shadow:inset 0 -3px 0 #ed1742}
+.sheet-toolbar[hidden]{display:none}
+.sheet-toolbar{flex-direction:column;align-items:stretch;gap:8px}
+.sheet-group-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sheet-tools-title{flex:0 0 62px;font:600 9px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:#8a8a96}
+.sheet-toolbar .sheet-actions{padding-left:0;border-left:0}
+.owner-label{display:block;margin:0 0 8px;font:600 10px var(--font-mono);color:#a6a6b2}
+.owner-label select{display:block;width:100%;margin-top:4px}
+.sheet-sections{margin-top:12px}
+#sheetUndo{margin:0 0 10px;padding:8px 10px;border:1px solid #6b1830;background:#240610;font:11px var(--font-mono);color:#ffd1da}
+#sheetUndo[hidden]{display:none}
