@@ -5,10 +5,11 @@ test.setTimeout(90000);
 
 async function criarFicha(page, nome, modelo) {
   await page.locator('#tabSheets').click();
+  if (!(await page.locator('#charName').isVisible())) await page.locator('#sheetNew > summary').click();
   await page.locator('#charName').fill(nome);
   await page.locator('#charTemplate').selectOption(modelo);
   await page.locator('#addChar').click();
-  await expect(page.locator('.char strong', { hasText: nome })).toBeVisible();
+  await expect(page.locator('.char strong', { hasText: nome })).toBeAttached();
 }
 
 test('modelo D&D cria atributos com modificador e rola pela ficha', async ({ browser }) => {
@@ -61,7 +62,7 @@ test('jogador rola a própria ficha e não recebe campos do mestre', async ({ br
   try {
     const { host, jogadores: [ana] } = mesa;
     await criarFicha(host, 'Goblin', 'npc');
-    await host.locator('.char > select:first-of-type').selectOption({ label: 'Ana' });
+    await host.locator('.char .owner-label select').selectOption({ label: 'Ana' });
     await ana.locator('#tabSheets').click();
     await expect(ana.locator('.char strong')).toHaveText('Goblin');
     await expect(ana.getByRole('button', { name: 'Rolar Ataque', exact: true })).toBeVisible();
@@ -81,7 +82,7 @@ test('mudar exibição e fórmula de um campo sincroniza com o jogador (delta)',
   try {
     const { host, jogadores: [ana] } = mesa;
     await criarFicha(host, 'Mira', 'basica');
-    await host.locator('.char > select:first-of-type').selectOption({ label: 'Ana' });
+    await host.locator('.char .owner-label select').selectOption({ label: 'Ana' });
     await ana.locator('#tabSheets').click();
     await expect(ana.locator('.char strong')).toHaveText('Mira');
     // o mestre adiciona um campo numérico e o configura com modificador + rolagem
@@ -111,13 +112,14 @@ test('ficha completa abre em tela ampla, fecha com Esc e imprime só a ficha', a
     const { host } = mesa;
     await criarFicha(host, 'Lyra', 'tormenta20');
     await criarFicha(host, 'Bruto', 'osr');
-    await host.locator('.char', { hasText: 'Lyra' }).getByRole('button', { name: 'Ficha completa' }).click();
+    await host.locator('#sheetList button', { hasText: 'Lyra' }).click();
+    await host.locator('#sheetWide').click();
     await expect(host.locator('#layout')).toHaveAttribute('data-sheet-wide', '1');
     await expect(host.locator('.char.focused strong')).toHaveText('Lyra');
     await expect(host.locator('.char:not(.focused)')).toBeHidden();
     const colunas = await host.locator('.sheet-sections').first().evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
     expect(colunas).toBeGreaterThanOrEqual(3);
-    await host.locator('#sheetPicker').selectOption({ label: 'Bruto' });
+    await host.locator('#sheetList button', { hasText: 'Bruto' }).click();
     await expect(host.locator('.char.focused strong')).toHaveText('Bruto');
     await host.evaluate(() => { window.__impresso = 0; window.print = () => { window.__impresso++; }; });
     await host.locator('#sheetPrint').click();
@@ -141,7 +143,7 @@ test('exporta uma ficha e importa em outra mesa sem trazer dono nem IDs', async 
     await host.getByLabel('Briga', { exact: true }).fill('60');
     await expect(host.locator('.sheet-block', { has: host.getByLabel('Briga', { exact: true }) }).locator('.stat-badge')).toContainText('½ 30');
     await host.getByRole('button', { name: 'Salvar Briga', exact: true }).click();
-    const [download] = await Promise.all([host.waitForEvent('download'), host.getByRole('button', { name: 'Exportar ficha' }).click()]);
+    const [download] = await Promise.all([host.waitForEvent('download'), host.locator('#sheetExport').click()]);
     const caminho = await download.path();
     const conteudo = JSON.parse(fs.readFileSync(caminho, 'utf8'));
     expect(conteudo.format).toBe('highlords-sheet');
@@ -170,7 +172,7 @@ test('excluir ficha remove o vínculo dos tokens', async ({ browser }) => {
     });
     expect(await host.evaluate(() => state.tokens[0].characterId)).not.toBe('');
     host.once('dialog', (d) => d.accept());
-    await host.getByRole('button', { name: 'Excluir ficha' }).click();
+    await host.locator('#sheetDelete').click();
     await expect(host.locator('.char')).toHaveCount(0);
     expect(await host.evaluate(() => [state.tokens[0].characterId, state.tokens[0].resourceFieldId])).toEqual(['', '']);
   } finally { await mesa.fechar(); }
@@ -223,7 +225,7 @@ test('jogador não vê as ações de excluir da barra da ficha', async ({ browse
   try {
     const { host, jogadores } = mesa;
     await criarFicha(host, 'Lyra', 'basica');
-    await host.locator('.char > select:first-of-type').selectOption({ label: 'Ana' });
+    await host.locator('.char .owner-label select').selectOption({ label: 'Ana' });
     const ana = jogadores[0];
     await ana.locator('#tabSheets').click();
     await expect(ana.locator('.char')).toHaveCount(1);

@@ -36,10 +36,10 @@ Um token vinculado a uma ficha mostra o retrato e uma barra do recurso escolhido
 
 Aba **Fichas**: escolha um **modelo** (ou *Em branco*), dê um nome e **Criar ficha**. Atribua a ficha a um jogador no seletor da ficha. Detalhes, fórmulas e modelos em [Fichas e sistemas](FICHAS_E_SISTEMAS.md).
 
-- **Ficha completa**: visão ampla (Esc fecha). **Imprimir**: PDF da ficha.
+- **Ampliar**: visão ampla (Esc fecha). **Imprimir**: PDF da ficha.
 - **Editar estrutura**: mostra as configurações de cada campo (renomear, mover, excluir, exibição, fórmula, "só mestre", "jogador pode editar").
 - Campos *Só mestre* nunca são enviados ao jogador.
-- **Exportar ficha** gera um `.ficha.json` que você pode importar em outra campanha.
+- **Exportar** (na barra da ficha) gera um `.ficha.json` que você pode importar em outra campanha.
 
 ## 5. Conduzir a sessão
 
